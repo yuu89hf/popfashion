@@ -10,16 +10,16 @@
     <form action="<?= site_url('checkout') ?>" method="post">
         <?= csrf_field() ?>
         <div class="row g-4">
-            <div class="col-lg-7 d-grid gap-4">
+            <div class="col-12 lg:col-7 d-grid gap-4">
                 <!-- Shipping Address -->
                 <div class="pf-card p-4">
                     <h5 class="fw-bold mb-3">1. Alamat Pengiriman</h5>
                     <div class="row g-3">
-                        <div class="col-md-6">
+                        <div class="col-12 md:col-6">
                             <label class="form-label small fw-semibold">Nama Penerima</label>
                             <input type="text" name="recipient_name" value="<?= esc(old('recipient_name', $user['name'] ?? '')) ?>" class="form-control" required>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-12 md:col-6">
                             <label class="form-label small fw-semibold">No. Telepon / WhatsApp</label>
                             <input type="text" name="recipient_phone" value="<?= esc(old('recipient_phone', $user['phone'] ?? '')) ?>" class="form-control" required>
                         </div>
@@ -42,15 +42,15 @@
                             <?php
                                 $effectiveCost = ($key === 'reguler' && $subtotal >= $freeShippingThreshold) ? 0 : $method['cost'];
                             ?>
-                            <label class="border rounded-3 p-3 d-flex justify-content-between align-items-center" style="cursor: pointer;">
-                                <div class="d-flex align-items-center gap-3">
-                                    <input type="radio" name="shipping_method" value="<?= esc($key) ?>" data-cost="<?= $effectiveCost ?>" class="form-check-input mt-0 shipping-radio" <?= old('shipping_method', 'reguler') === $key ? 'checked' : '' ?>>
-                                    <div>
-                                        <div class="fw-semibold"><?= esc($method['label']) ?></div>
+                            <label class="border p-3 d-flex justify-content-between align-items-center gap-2" style="cursor: pointer;">
+                                <div class="d-flex align-items-center gap-3 min-w-0">
+                                    <input type="radio" name="shipping_method" value="<?= esc($key) ?>" data-cost="<?= $effectiveCost ?>" class="form-check-input mt-0 flex-shrink-0 shipping-radio" <?= old('shipping_method', 'reguler') === $key ? 'checked' : '' ?>>
+                                    <div class="min-w-0">
+                                        <div class="fw-semibold small"><?= esc($method['label']) ?></div>
                                         <div class="small text-muted"><?= esc($method['eta']) ?></div>
                                     </div>
                                 </div>
-                                <span class="fw-bold pf-price">
+                                <span class="fw-bold pf-price flex-shrink-0 text-nowrap">
                                     <?= $effectiveCost === 0 ? '<span class="pf-badge pf-badge-success">GRATIS</span>' : format_rupiah($effectiveCost) ?>
                                 </span>
                             </label>
@@ -63,7 +63,7 @@
                     <h5 class="fw-bold mb-3">3. Metode Pembayaran</h5>
                     <div class="d-grid gap-2">
                         <?php foreach ($paymentMethods as $key => $pay): ?>
-                            <label class="border rounded-3 p-3 d-flex align-items-start gap-3" style="cursor: pointer;">
+                            <label class="border p-3 d-flex align-items-start gap-3" style="cursor: pointer;">
                                 <input type="radio" name="payment_method" value="<?= esc($key) ?>" class="form-check-input mt-1" <?= old('payment_method', 'qris') === $key ? 'checked' : '' ?>>
                                 <div>
                                     <div class="fw-semibold"><?= esc($pay['label']) ?></div>
@@ -76,8 +76,8 @@
             </div>
 
             <!-- Order Summary -->
-            <div class="col-lg-5">
-                <div class="pf-card p-4 sticky-top" style="top: 88px;">
+            <div class="col-12 lg:col-5">
+                <div class="pf-card p-4 lg:sticky-top" style="top: 24px;">
                     <h5 class="fw-bold mb-3">Ringkasan Pesanan</h5>
                     <div class="d-grid gap-3 mb-3">
                         <?php foreach ($items as $item): ?>
@@ -106,10 +106,10 @@
                     <hr>
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <span class="fw-bold">Total Pembayaran</span>
-                        <span id="grandTotalDisplay" class="fs-4 fw-bold pf-price" style="color: var(--pf-charcoal);">-</span>
+                        <span id="grandTotalDisplay" class="fs-4 fw-bold pf-price" style="color: var(--pf-ink);">-</span>
                     </div>
 
-                    <button type="submit" class="btn btn-pf-teal w-100 py-2">Buat Pesanan Sekarang</button>
+                    <button type="submit" class="btn btn-pf-teal w-100 py-3">Buat Pesanan Sekarang</button>
                     <a href="<?= site_url('cart') ?>" class="btn btn-link w-100 text-muted small mt-2 text-decoration-none">Kembali ke Keranjang</a>
                 </div>
             </div>

@@ -16,17 +16,16 @@
         <h3 class="card-title mb-0">Daftar Pesanan Masuk</h3>
     </div>
     <div class="card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
+            <table class="table table-hover align-middle mb-0 <?= ! empty($orders) ? 'pf-datatable' : '' ?> w-100">
                 <thead class="table-light small text-uppercase">
                     <tr>
-                        <th class="ps-3">Kode Pesanan</th>
-                        <th>Pelanggan</th>
-                        <th>Tanggal</th>
-                        <th>Pembayaran</th>
-                        <th>Status</th>
-                        <th class="text-end">Total</th>
-                        <th class="pe-3 text-end">Aksi</th>
+                        <th class="ps-3 all">Kode Pesanan</th>
+                        <th class="min-tablet">Pelanggan</th>
+                        <th class="min-desktop">Tanggal</th>
+                        <th class="min-tablet-l">Pembayaran</th>
+                        <th class="all">Status</th>
+                        <th class="text-end min-tablet">Total</th>
+                        <th class="pe-3 text-end all" data-orderable="false">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -67,7 +66,6 @@
                     <?php endif; ?>
                 </tbody>
             </table>
-        </div>
     </div>
 </div>
 

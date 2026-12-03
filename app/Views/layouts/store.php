@@ -5,19 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= esc($title ?? 'Pop Fashion') ?></title>
     <link rel="stylesheet" href="<?= base_url('assets/bootstrap/css/bootstrap.min.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/pop-fashion.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/swiper/swiper-bundle.min.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/glightbox/glightbox.min.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/pop-fashion.css?v=' . @filemtime(FCPATH . 'assets/css/pop-fashion.css')) ?>">
 </head>
 <body class="d-flex flex-column min-vh-100">
 
 <header class="site-header no-print">
+    <!-- Top Bar: Balanced 3-Column Grid (Mobile Hamburger + Centered Wordmark + Mobile Action) -->
     <div class="top-logo-container">
-        <a href="<?= site_url('/') ?>" class="brand-wordmark">
-            <span class="brand-wordmark-main">POP FASHION</span>
-            <span class="brand-wordmark-sub">Streetwear &amp; Heavyweight Archive</span>
-        </a>
+        <div class="top-bar-grid">
+            <div class="d-flex justify-content-start">
+                <button class="btn-logout md:d-none" type="button" data-bs-toggle="drawer" data-bs-target="#pfMobileNav" aria-controls="pfMobileNav" aria-label="Buka Menu">
+                    &#9776; Menu
+                </button>
+            </div>
+
+            <a href="<?= site_url('/') ?>" class="brand-wordmark">
+                <span class="brand-wordmark-main">POP FASHION</span>
+                <span class="brand-wordmark-sub d-none sm:d-inline">Streetwear &amp; Heavyweight Archive</span>
+            </a>
+
+            <div class="d-flex justify-content-end">
+                <div class="md:d-none">
+                    <?php if ($authUser && $authUser['role'] === 'customer'): ?>
+                        <a href="<?= site_url('cart') ?>" id="mobileCartLink" class="btn-logout-solid">
+                            Cart<?= ($cartCount ?? 0) > 0 ? ' (' . (int) $cartCount . ')' : '' ?>
+                        </a>
+                    <?php elseif ($authUser && $authUser['role'] === 'admin'): ?>
+                        <a href="<?= site_url('admin/dashboard') ?>" class="btn-logout-solid">Admin</a>
+                    <?php else: ?>
+                        <a href="<?= site_url('login') ?>" class="btn-logout">Login</a>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <nav class="pf-navbar-wrap">
+    <!-- Desktop Minimalist Navbar (Centered Menu under Wordmark) -->
+    <nav class="pf-navbar-wrap d-none md:d-grid">
+        <div></div>
+
         <ul class="nav-menu">
             <li><a href="<?= site_url('/') ?>" class="nav-link-tpl <?= uri_string() === '' ? 'active' : '' ?>">Home</a></li>
             <li><a href="<?= site_url('about') ?>" class="nav-link-tpl <?= uri_string() === 'about' ? 'active' : '' ?>">About</a></li>
@@ -25,7 +53,7 @@
             <li><a href="<?= site_url('gallery') ?>" class="nav-link-tpl <?= uri_string() === 'gallery' ? 'active' : '' ?>">Gallery</a></li>
             <?php if ($authUser && $authUser['role'] === 'customer'): ?>
                 <li>
-                    <a href="<?= site_url('cart') ?>" class="nav-link-tpl <?= str_starts_with(uri_string(), 'cart') ? 'active' : '' ?>">
+                    <a href="<?= site_url('cart') ?>" id="navCartLink" class="nav-link-tpl <?= str_starts_with(uri_string(), 'cart') ? 'active' : '' ?>">
                         Cart<?= ($cartCount ?? 0) > 0 ? ' (' . (int) $cartCount . ')' : '' ?>
                     </a>
                 </li>
@@ -36,9 +64,9 @@
             <?php endif; ?>
         </ul>
 
-        <div class="nav-auth">
+        <div class="nav-auth justify-content-end">
             <?php if ($authUser): ?>
-                <span class="small text-muted d-none d-lg-inline" style="font-size: 11px; letter-spacing: 1px; text-transform: uppercase;">
+                <span class="small text-muted d-none lg:d-inline" style="font-size: 11px; letter-spacing: 1px; text-transform: uppercase;">
                     <?= esc($authUser['name']) ?>
                 </span>
                 <form action="<?= site_url('logout') ?>" method="post" class="d-inline">
@@ -52,6 +80,59 @@
         </div>
     </nav>
 </header>
+
+<!-- Bootstrap 6 Native Drawer Mobile Menu -->
+<dialog class="drawer drawer-start no-print" id="pfMobileNav" aria-labelledby="pfMobileNavLabel">
+    <div class="drawer-header border-bottom">
+        <div>
+            <div class="drawer-title fw-bold" id="pfMobileNavLabel" style="letter-spacing: 4px;">POP FASHION</div>
+            <div class="small text-muted" style="font-size: 11px;">Streetwear Archive</div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Tutup"></button>
+    </div>
+    <div class="drawer-body justify-content-between">
+        <div>
+            <form action="<?= site_url('products') ?>" method="get" class="d-flex gap-2 mb-3">
+                <input type="search" name="q" value="<?= esc($activeSearch ?? '') ?>" class="form-control form-control-sm" placeholder="Cari hoodie, SKU...">
+                <button type="submit" class="btn-dark-tpl" style="padding: 8px 14px;">Cari</button>
+            </form>
+
+            <ul class="list-unstyled mb-4">
+                <li><a href="<?= site_url('/') ?>" class="drawer-nav-link <?= uri_string() === '' ? 'active' : '' ?>">Home</a></li>
+                <li><a href="<?= site_url('about') ?>" class="drawer-nav-link <?= uri_string() === 'about' ? 'active' : '' ?>">About</a></li>
+                <li><a href="<?= site_url('products') ?>" class="drawer-nav-link <?= str_starts_with(uri_string(), 'products') ? 'active' : '' ?>">Catalog</a></li>
+                <li><a href="<?= site_url('gallery') ?>" class="drawer-nav-link <?= uri_string() === 'gallery' ? 'active' : '' ?>">Gallery</a></li>
+                <?php if ($authUser && $authUser['role'] === 'customer'): ?>
+                    <li>
+                        <a href="<?= site_url('cart') ?>" class="drawer-nav-link <?= str_starts_with(uri_string(), 'cart') ? 'active' : '' ?>">
+                            <span>Cart</span>
+                            <?php if (($cartCount ?? 0) > 0): ?>
+                                <span class="pf-badge pf-badge-teal"><?= (int) $cartCount ?></span>
+                            <?php endif; ?>
+                        </a>
+                    </li>
+                    <li><a href="<?= site_url('orders') ?>" class="drawer-nav-link <?= str_starts_with(uri_string(), 'orders') ? 'active' : '' ?>">Orders</a></li>
+                <?php endif; ?>
+                <?php if ($authUser && $authUser['role'] === 'admin'): ?>
+                    <li><a href="<?= site_url('admin/dashboard') ?>" class="drawer-nav-link">Admin Console</a></li>
+                <?php endif; ?>
+            </ul>
+        </div>
+
+        <div class="pt-3 border-top d-grid gap-2">
+            <?php if ($authUser): ?>
+                <div class="small text-muted mb-1">Masuk sebagai <strong><?= esc($authUser['name']) ?></strong></div>
+                <form action="<?= site_url('logout') ?>" method="post">
+                    <?= csrf_field() ?>
+                    <button type="submit" class="btn-logout w-100 justify-content-center">Logout</button>
+                </form>
+            <?php else: ?>
+                <a href="<?= site_url('login') ?>" class="btn-logout justify-content-center">Login</a>
+                <a href="<?= site_url('register') ?>" class="btn-logout-solid justify-content-center">Register</a>
+            <?php endif; ?>
+        </div>
+    </div>
+</dialog>
 
 <main class="flex-grow-1">
     <?php if (session()->getFlashdata('success') || session()->getFlashdata('error') || session()->getFlashdata('errors')): ?>
@@ -124,7 +205,10 @@
     </div>
 </footer>
 
-<script src="<?= base_url('assets/bootstrap/js/bootstrap.bundle.min.js') ?>"></script>
+<script type="module" src="<?= base_url('assets/bootstrap/js/bootstrap.bundle.min.js') ?>"></script>
+<script src="<?= base_url('assets/htmx/htmx.min.js') ?>"></script>
+<script src="<?= base_url('assets/swiper/swiper-bundle.min.js') ?>"></script>
+<script src="<?= base_url('assets/glightbox/glightbox.min.js') ?>"></script>
 <?= $this->renderSection('scripts') ?>
 </body>
 </html>

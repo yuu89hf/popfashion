@@ -25,11 +25,11 @@
 ?>
 
 <div class="tpl-container">
-    <!-- Interactive Hero Split Slider (matching web-template/home.html) -->
+    <!-- Interactive Swiper Hero Split Slider (matching web-template/home.html) -->
     <section class="split-layout" id="heroSlider">
         <div class="split-left">
             <h2 class="title-bg" id="heroEyebrow"><?= esc($firstSlide['eyebrow']) ?></h2>
-            <h1 class="title-main" id="heroTitle" style="font-size: clamp(30px, 3.8vw, 48px);"><?= esc($firstSlide['title']) ?></h1>
+            <h1 class="title-main" id="heroTitle" style="font-size: clamp(24px, 3.8vw, 48px);"><?= esc($firstSlide['title']) ?></h1>
             <p class="desc-text" id="heroDesc"><?= esc($firstSlide['description']) ?></p>
 
             <div class="d-flex flex-wrap align-items-center gap-4 mb-2">
@@ -45,10 +45,19 @@
                 <button type="button" id="heroNext" class="btn-nav-arrow" aria-label="Slide berikutnya">&rarr;</button>
             </div>
         </div>
+
         <div class="split-right">
-            <a href="<?= esc($firstSlide['url']) ?>" id="heroImgLink" class="d-block overflow-hidden">
-                <img id="heroImg" src="<?= esc($firstSlide['image']) ?>" alt="<?= esc($firstSlide['title']) ?>" style="height: 540px; width: 100%; object-fit: cover; transition: opacity 0.25s ease;">
-            </a>
+            <div class="swiper hero-swiper">
+                <div class="swiper-wrapper">
+                    <?php foreach ($heroSlides as $slide): ?>
+                        <div class="swiper-slide">
+                            <a href="<?= esc($slide['url']) ?>" class="d-block overflow-hidden">
+                                <img src="<?= esc($slide['image']) ?>" alt="<?= esc($slide['title']) ?>" class="hero-slide-img">
+                            </a>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -105,12 +114,24 @@
             </div>
             <a href="<?= site_url('gallery') ?>" class="btn-line">Open Full Lookbook &nbsp; &rarr;</a>
         </div>
-        <div class="gallery-grid">
-            <a href="<?= site_url('gallery') ?>" class="gallery-item"><img src="<?= product_image_url('orbit-star-zip-hoodie-ash-grey-balaclava.webp') ?>" alt="Lookbook 1"></a>
-            <a href="<?= site_url('gallery') ?>" class="gallery-item"><img src="<?= product_image_url('orbit-star-balaclava-hoodie-dusty-rose-detail.webp') ?>" alt="Lookbook 2"></a>
-            <a href="<?= site_url('gallery') ?>" class="gallery-item"><img src="<?= product_image_url('clasp-lock-heavyweight-hoodie-heather-grey-flatlay.webp') ?>" alt="Lookbook 3"></a>
-            <a href="<?= site_url('gallery') ?>" class="gallery-item"><img src="<?= product_image_url('nova-star-stripe-hoodie-monochrome-open.webp') ?>" alt="Lookbook 4"></a>
-            <a href="<?= site_url('gallery') ?>" class="gallery-item"><img src="<?= product_image_url('core-two-way-boxy-hoodie-jet-black-front.webp') ?>" alt="Lookbook 5"></a>
+        <div class="swiper lookbook-swiper mt-4">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <a href="<?= site_url('gallery') ?>" class="gallery-item d-block"><img src="<?= product_image_url('orbit-star-zip-hoodie-ash-grey-balaclava.webp') ?>" alt="Lookbook 1"></a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="<?= site_url('gallery') ?>" class="gallery-item d-block"><img src="<?= product_image_url('orbit-star-balaclava-hoodie-dusty-rose-detail.webp') ?>" alt="Lookbook 2"></a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="<?= site_url('gallery') ?>" class="gallery-item d-block"><img src="<?= product_image_url('clasp-lock-heavyweight-hoodie-heather-grey-flatlay.webp') ?>" alt="Lookbook 3"></a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="<?= site_url('gallery') ?>" class="gallery-item d-block"><img src="<?= product_image_url('nova-star-stripe-hoodie-monochrome-open.webp') ?>" alt="Lookbook 4"></a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="<?= site_url('gallery') ?>" class="gallery-item d-block"><img src="<?= product_image_url('core-two-way-boxy-hoodie-jet-black-front.webp') ?>" alt="Lookbook 5"></a>
+                </div>
+            </div>
         </div>
     </section>
 </div>
@@ -121,38 +142,51 @@
 <script>
 (function () {
     const slides = <?= json_encode($heroSlides, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>;
-    if (!slides.length) return;
+    if (!slides.length || typeof Swiper === 'undefined') return;
 
-    let idx = 0;
     const eyebrowEl = document.getElementById('heroEyebrow');
     const titleEl   = document.getElementById('heroTitle');
     const descEl    = document.getElementById('heroDesc');
     const priceEl   = document.getElementById('heroPrice');
     const linkEl    = document.getElementById('heroLink');
-    const imgLinkEl = document.getElementById('heroImgLink');
-    const imgEl     = document.getElementById('heroImg');
     const curEl     = document.getElementById('heroCurrent');
 
-    function render(nextIdx) {
-        idx = (nextIdx + slides.length) % slides.length;
-        const s = slides[idx];
-        imgEl.style.opacity = '0.25';
-        setTimeout(function () {
-            eyebrowEl.textContent = s.eyebrow;
-            titleEl.textContent   = s.title;
-            descEl.textContent    = s.description;
-            priceEl.textContent   = s.price;
-            linkEl.href           = s.url;
-            imgLinkEl.href        = s.url;
-            imgEl.src             = s.image;
-            imgEl.alt             = s.title;
-            curEl.textContent     = String(idx + 1).padStart(2, '0');
-            imgEl.style.opacity   = '1';
-        }, 160);
+    function syncSlideText(realIdx) {
+        const s = slides[realIdx] || slides[0];
+        eyebrowEl.textContent = s.eyebrow;
+        titleEl.textContent   = s.title;
+        descEl.textContent    = s.description;
+        priceEl.textContent   = s.price;
+        linkEl.href           = s.url;
+        curEl.textContent     = String(realIdx + 1).padStart(2, '0');
     }
 
-    document.getElementById('heroPrev').addEventListener('click', () => render(idx - 1));
-    document.getElementById('heroNext').addEventListener('click', () => render(idx + 1));
+    const heroSwiper = new Swiper('.hero-swiper', {
+        loop: slides.length > 1,
+        speed: 450,
+        grabCursor: true,
+        navigation: {
+            nextEl: '#heroNext',
+            prevEl: '#heroPrev',
+        },
+        on: {
+            slideChange: function () {
+                syncSlideText(this.realIndex);
+            },
+        },
+    });
+
+    if (document.querySelector('.lookbook-swiper')) {
+        new Swiper('.lookbook-swiper', {
+            slidesPerView: 2.15,
+            spaceBetween: 12,
+            grabCursor: true,
+            breakpoints: {
+                576: { slidesPerView: 3, spaceBetween: 14 },
+                992: { slidesPerView: 5, spaceBetween: 14 },
+            },
+        });
+    }
 })();
 </script>
 <?= $this->endSection() ?>

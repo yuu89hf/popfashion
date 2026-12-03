@@ -46,7 +46,7 @@ function assertEquals(mixed $expected, mixed $actual, string $label): void
 /**
  * @return array{status: int, headers: string, body: string, effective_url: string}
  */
-function httpRequest(string $url, string $method = 'GET', array $postFields = [], string $cookieFile = '', bool $followRedirects = true): array
+function httpRequest(string $url, string $method = 'GET', array $postFields = [], string $cookieFile = '', bool $followRedirects = true, array $extraHeaders = []): array
 {
     $ch = curl_init($url);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -54,6 +54,10 @@ function httpRequest(string $url, string $method = 'GET', array $postFields = []
     curl_setopt($ch, CURLOPT_FOLLOWLOCATION, $followRedirects);
     curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
     curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+
+    if (! empty($extraHeaders)) {
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $extraHeaders);
+    }
 
     if ($cookieFile !== '') {
         curl_setopt($ch, CURLOPT_COOKIEJAR, $cookieFile);
@@ -157,10 +161,29 @@ try {
     assertEquals(200, $r['status'], 'GET /products/{slug} returns 200');
     assertTrue(str_contains($r['body'], 'pop-fashion-size-chart.webp'), 'Product detail includes WebP Size Chart modal');
 
-    foreach (['/assets/css/pop-fashion.css', '/assets/bootstrap/css/bootstrap.min.css', '/assets/adminlte/css/adminlte.min.css', '/assets/adminlte/js/adminlte.min.js', '/uploads/products/pop-fashion-size-chart.webp'] as $asset) {
+    foreach ([
+        '/assets/css/pop-fashion.css',
+        '/assets/bootstrap/css/bootstrap.min.css',
+        '/assets/htmx/htmx.min.js',
+        '/assets/swiper/swiper-bundle.min.css',
+        '/assets/swiper/swiper-bundle.min.js',
+        '/assets/glightbox/glightbox.min.css',
+        '/assets/glightbox/glightbox.min.js',
+        '/assets/adminlte/css/adminlte.min.css',
+        '/assets/adminlte/js/adminlte.min.js',
+        '/assets/datatables/dataTables.min.js',
+        '/assets/datatables/responsive.bootstrap5.min.css',
+        '/uploads/products/pop-fashion-size-chart.webp',
+    ] as $asset) {
         $ar = httpRequest($baseUrl . $asset, 'GET');
         assertEquals(200, $ar['status'], "Asset {$asset} returns 200");
     }
+
+    // HTMX partial response check on catalog
+    $hxCat = httpRequest($baseUrl . '/products?q=Balaclava', 'GET', [], $cookieJar, true, ['HX-Request: true']);
+    assertEquals(200, $hxCat['status'], 'HTMX GET /products partial returns 200');
+    assertTrue(! str_contains($hxCat['body'], '<!DOCTYPE html>'), 'HTMX catalog response returns partial HTML without full layout');
+    assertTrue(str_contains($hxCat['body'], 'Orbit Star Balaclava'), 'HTMX catalog partial contains matching products');
 
     echo "\n=== 3. Security & Auth Guard Checks ===\n";
     $unauthCart = httpRequest($baseUrl . '/cart', 'GET', [], '', false);
@@ -203,15 +226,17 @@ try {
     assertTrue(str_contains($addCart['body'], 'Rp 444.000'), 'Cart unit price reflects XL adjustment (+Rp 15.000)');
     assertTrue(str_contains($addCart['body'], 'Rp 888.000'), 'Cart line total shows 2 x Rp 444.000 = Rp 888.000');
 
-    // Update qty to 1 -> 444.000
+    // Update qty to 1 via HTMX -> 444.000 + OOB navbar update
     if (preg_match('#/cart/update/(\d+)#', $addCart['body'], $mCart)) {
         $cartItemId = $mCart[1];
         $csrf       = extractCsrf($addCart['body']);
         $updCart    = httpRequest($baseUrl . '/cart/update/' . $cartItemId, 'POST', [
             'csrf_test_name' => $csrf,
             'quantity'       => 1,
-        ], $cookieJar);
-        assertEquals(200, $updCart['status'], 'POST /cart/update succeeds');
+        ], $cookieJar, true, ['HX-Request: true']);
+        assertEquals(200, $updCart['status'], 'HTMX POST /cart/update succeeds');
+        assertTrue(! str_contains($updCart['body'], '<!DOCTYPE html>'), 'HTMX cart update returns partial HTML');
+        assertTrue(str_contains($updCart['body'], 'hx-swap-oob="true"'), 'HTMX cart update includes OOB navbar badge sync');
         assertTrue(str_contains($updCart['body'], 'Rp 444.000'), 'Updated cart subtotal becomes Rp 444.000');
     } else {
         assertTrue(false, 'Found cart item update URL in cart page');

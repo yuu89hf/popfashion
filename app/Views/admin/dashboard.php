@@ -70,7 +70,7 @@
                         <thead class="table-light small text-uppercase">
                             <tr>
                                 <th class="ps-3">Kode</th>
-                                <th>Pelanggan</th>
+                                <th class="d-none d-sm-table-cell">Pelanggan</th>
                                 <th>Status</th>
                                 <th class="text-end">Total</th>
                                 <th class="pe-3 text-end">Aksi</th>
@@ -93,8 +93,11 @@
                                         $bsClass  = $badgeMap[$order['order_status']] ?? 'text-bg-secondary';
                                     ?>
                                     <tr>
-                                        <td class="ps-3 fw-semibold pf-mono small"><?= esc($order['order_code']) ?></td>
-                                        <td class="small"><?= esc($order['customer_name'] ?? $order['recipient_name']) ?></td>
+                                        <td class="ps-3 fw-semibold pf-mono small">
+                                            <?= esc($order['order_code']) ?>
+                                            <div class="d-sm-none fw-normal text-muted" style="font-size: 11px;"><?= esc($order['customer_name'] ?? $order['recipient_name']) ?></div>
+                                        </td>
+                                        <td class="small d-none d-sm-table-cell"><?= esc($order['customer_name'] ?? $order['recipient_name']) ?></td>
                                         <td><span class="badge <?= $bsClass ?>"><?= esc($ordBadge['label']) ?></span></td>
                                         <td class="text-end fw-semibold pf-price small"><?= format_rupiah($order['total_amount']) ?></td>
                                         <td class="pe-3 text-end">

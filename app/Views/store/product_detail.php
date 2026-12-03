@@ -8,23 +8,38 @@
 
     <div class="split-layout align-items-start">
         <div class="split-left">
-            <div class="border bg-light mb-3 position-relative" style="aspect-ratio: 4/5; overflow: hidden; cursor: zoom-in;" data-bs-toggle="modal" data-bs-target="#zoomModal">
-                <img id="mainProductImg" src="<?= product_image_url($galleryImages[0] ?? $product['image']) ?>" alt="<?= esc($product['name']) ?>" style="width: 100%; height: 100%; object-fit: cover;">
-                <span class="pf-badge pf-badge-teal position-absolute" style="bottom: 12px; right: 12px; opacity: 0.88;">Klik untuk Zoom</span>
-            </div>
-
-            <?php if (count($galleryImages) > 1): ?>
-                <div class="d-flex flex-wrap gap-2">
+            <!-- Swiper Main Gallery with GLightbox Pinch-to-Zoom -->
+            <div class="swiper product-main-swiper border bg-light mb-3" style="aspect-ratio: 4/5;">
+                <div class="swiper-wrapper">
                     <?php foreach ($galleryImages as $idx => $imgFile): ?>
                         <?php $imgUrl = product_image_url($imgFile); ?>
-                        <button type="button"
-                                class="btn p-0 rounded-0 product-thumb-btn <?= $idx === 0 ? 'border border-2 border-dark' : 'border' ?>"
-                                style="width: 82px; height: 98px; overflow: hidden;"
-                                data-src="<?= esc($imgUrl) ?>"
-                                aria-label="Angle <?= $idx + 1 ?>">
-                            <img src="<?= esc($imgUrl) ?>" alt="Angle <?= $idx + 1 ?>" style="width: 100%; height: 100%; object-fit: cover;">
-                        </button>
+                        <div class="swiper-slide">
+                            <a href="<?= esc($imgUrl) ?>"
+                               class="glightbox d-block w-100 h-100 position-relative"
+                               data-gallery="product-gallery"
+                               data-glightbox="title: <?= esc($product['name']) ?> (Angle 0<?= $idx + 1 ?>)">
+                                <img src="<?= esc($imgUrl) ?>" alt="<?= esc($product['name']) ?> Angle <?= $idx + 1 ?>" style="width: 100%; height: 100%; object-fit: cover;">
+                                <span class="pf-badge pf-badge-teal position-absolute" style="bottom: 12px; right: 12px; opacity: 0.88;">Zoom / Swipe</span>
+                            </a>
+                        </div>
                     <?php endforeach; ?>
+                </div>
+                <?php if (count($galleryImages) > 1): ?>
+                    <div class="swiper-button-prev text-dark"></div>
+                    <div class="swiper-button-next text-dark"></div>
+                <?php endif; ?>
+            </div>
+
+            <!-- Swiper Thumbnails -->
+            <?php if (count($galleryImages) > 1): ?>
+                <div class="swiper product-thumb-swiper">
+                    <div class="swiper-wrapper">
+                        <?php foreach ($galleryImages as $idx => $imgFile): ?>
+                            <div class="swiper-slide" style="width: 82px; height: 98px; cursor: pointer;">
+                                <img src="<?= product_image_url($imgFile) ?>" alt="Thumb <?= $idx + 1 ?>" class="w-100 h-100 object-fit-cover border">
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
                 </div>
             <?php endif; ?>
         </div>
@@ -32,6 +47,7 @@
         <div class="split-right">
             <div class="ticket-date mb-2"><?= esc($product['category_name'] ?? 'Collection') ?> &middot; SKU <?= esc($product['sku']) ?></div>
             <h1 class="title-main" style="font-size: clamp(26px, 3vw, 38px); margin-bottom: 14px;"><?= esc($product['name']) ?></h1>
+
             <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
                 <div id="unitPriceDisplay" class="ticket-price pf-price mb-0" style="font-size: 24px;"><?= format_rupiah($product['price']) ?></div>
                 <span id="sizeDeltaBadge" class="pf-badge pf-badge-muted">Size L &middot; Harga Dasar</span>
@@ -54,7 +70,7 @@
                 <div class="mb-4">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <label class="tpl-label mb-0">Pilih Ukuran</label>
-                        <button type="button" class="btn-line" style="font-size: 11px;" data-bs-toggle="modal" data-bs-target="#sizeGuideModal">
+                        <button type="button" class="btn-line" style="font-size: 11px;" data-bs-toggle="dialog" data-bs-target="#sizeGuideModal">
                             Size Guide (S–2XL) &rarr;
                         </button>
                     </div>
@@ -77,15 +93,15 @@
                 </div>
 
                 <div class="row g-3 align-items-end mb-3">
-                    <div class="col-5 col-sm-4">
+                    <div class="col-12 sm:col-5">
                         <label for="qtyInput" class="tpl-label">Jumlah</label>
                         <div class="input-group">
-                            <button type="button" id="qtyMinusBtn" class="btn btn-outline-dark rounded-0 px-3" <?= (int) $product['stock'] <= 0 ? 'disabled' : '' ?>>&minus;</button>
+                            <button type="button" id="qtyMinusBtn" class="btn btn-outline-dark rounded-0 px-3" style="min-height: 44px;" <?= (int) $product['stock'] <= 0 ? 'disabled' : '' ?>>&minus;</button>
                             <input type="number" id="qtyInput" name="quantity" value="1" min="1" max="<?= max(1, (int) $product['stock']) ?>" class="form-control text-center pf-tabular" <?= (int) $product['stock'] <= 0 ? 'disabled' : '' ?>>
-                            <button type="button" id="qtyPlusBtn" class="btn btn-outline-dark rounded-0 px-3" <?= (int) $product['stock'] <= 0 ? 'disabled' : '' ?>>+</button>
+                            <button type="button" id="qtyPlusBtn" class="btn btn-outline-dark rounded-0 px-3" style="min-height: 44px;" <?= (int) $product['stock'] <= 0 ? 'disabled' : '' ?>>+</button>
                         </div>
                     </div>
-                    <div class="col-7 col-sm-8">
+                    <div class="col-12 sm:col-7">
                         <div class="border bg-light px-3 py-2 d-flex justify-content-between align-items-center">
                             <div>
                                 <div class="tpl-label mb-0" style="font-size: 10px;">Total Harga</div>
@@ -98,9 +114,9 @@
 
                 <div class="mb-4">
                     <?php if ((int) $product['stock'] > 0): ?>
-                        <button type="submit" class="btn-dark-tpl w-100">Tambah ke Keranjang</button>
+                        <button type="submit" class="btn-dark-tpl w-100 py-3">Tambah ke Keranjang</button>
                     <?php else: ?>
-                        <button type="button" class="btn btn-secondary rounded-0 w-100 py-2" disabled>Stok Habis</button>
+                        <button type="button" class="btn btn-secondary rounded-0 w-100 py-3" disabled>Stok Habis</button>
                     <?php endif; ?>
                 </div>
             </form>
@@ -133,55 +149,54 @@
     <?php endif; ?>
 </div>
 
-<!-- Lightbox Zoom Modal -->
-<div class="modal fade" id="zoomModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content rounded-0 border-0 shadow">
-            <div class="modal-header bg-dark text-white rounded-0">
-                <h6 class="modal-title text-uppercase mb-0" style="font-size: 12px; letter-spacing: 2px;"><?= esc($product['name']) ?></h6>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body p-3 text-center bg-light">
-                <img id="zoomModalImg" src="<?= product_image_url($galleryImages[0] ?? $product['image']) ?>" alt="<?= esc($product['name']) ?>" class="img-fluid" style="max-height: 80vh; object-fit: contain;">
-            </div>
-        </div>
+<!-- Size Guide Dialog (Bootstrap 6) -->
+<dialog class="dialog dialog-lg" id="sizeGuideModal" aria-labelledby="sizeGuideLabel">
+    <div class="dialog-header bg-dark text-white">
+        <h5 class="dialog-title text-uppercase" style="font-size: 13px; letter-spacing: 2px;" id="sizeGuideLabel">Pop Fashion — Size Guide (S – 2XL)</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="dialog" aria-label="Close"></button>
     </div>
-</div>
-
-<!-- Size Guide Modal -->
-<div class="modal fade" id="sizeGuideModal" tabindex="-1" aria-labelledby="sizeGuideLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content rounded-0 border-0 shadow">
-            <div class="modal-header bg-dark text-white rounded-0">
-                <h5 class="modal-title text-uppercase" style="font-size: 13px; letter-spacing: 2px;" id="sizeGuideLabel">Pop Fashion — Size Guide (S – 2XL)</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body text-center p-4">
-                <img src="<?= product_image_url('pop-fashion-size-chart.webp') ?>" alt="Size Chart Pop Fashion" class="img-fluid border">
-                <p class="small text-muted mt-3 mb-0">Toleransi jahitan 1–2 cm. Potongan boxy unisex — pilih ukuran normal untuk tampilan relaxed.</p>
-            </div>
-        </div>
+    <div class="dialog-body text-center p-4">
+        <img src="<?= product_image_url('pop-fashion-size-chart.webp') ?>" alt="Size Chart Pop Fashion" class="img-fluid border">
+        <p class="small text-muted mt-3 mb-0">Toleransi jahitan 1–2 cm. Potongan boxy unisex — pilih ukuran normal untuk tampilan relaxed.</p>
     </div>
-</div>
+</dialog>
 
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
 <script>
 (function () {
-    const mainImg = document.getElementById('mainProductImg');
-    const zoomImg = document.getElementById('zoomModalImg');
-    const thumbs  = document.querySelectorAll('.product-thumb-btn');
+    // Swiper Multi-Angle Gallery + GLightbox Zoom
+    if (typeof Swiper !== 'undefined') {
+        let thumbSwiper = null;
+        if (document.querySelector('.product-thumb-swiper')) {
+            thumbSwiper = new Swiper('.product-thumb-swiper', {
+                spaceBetween: 8,
+                slidesPerView: 'auto',
+                freeMode: true,
+                watchSlidesProgress: true,
+            });
+        }
 
-    thumbs.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            const src = btn.getAttribute('data-src');
-            mainImg.src = src;
-            zoomImg.src = src;
-            thumbs.forEach(t => t.className = 'btn p-0 rounded-0 product-thumb-btn border');
-            btn.className = 'btn p-0 rounded-0 product-thumb-btn border border-2 border-dark';
+        new Swiper('.product-main-swiper', {
+            spaceBetween: 10,
+            grabCursor: true,
+            navigation: {
+                nextEl: '.product-main-swiper .swiper-button-next',
+                prevEl: '.product-main-swiper .swiper-button-prev',
+            },
+            thumbs: thumbSwiper ? { swiper: thumbSwiper } : undefined,
         });
-    });
+    }
+
+    if (typeof GLightbox !== 'undefined') {
+        GLightbox({
+            selector: '.glightbox',
+            touchNavigation: true,
+            loop: true,
+            zoomable: true
+        });
+    }
 
     // Live Size & Quantity Pricing
     const basePrice    = <?= (int) $product['price'] ?>;

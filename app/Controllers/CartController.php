@@ -12,24 +12,7 @@ class CartController extends BaseController
 {
     public function index(): string
     {
-        $userId    = (int) session()->get('user_id');
-        $cartModel = new CartItemModel();
-        $items     = $cartModel->getUserCart($userId);
-
-        $subtotal = 0;
-        foreach ($items as &$item) {
-            $item['unit_price'] = PricingService::unitPriceForSize((int) $item['price'], (string) $item['size']);
-            $item['line_total'] = $item['unit_price'] * (int) $item['quantity'];
-            $subtotal += $item['line_total'];
-        }
-        unset($item);
-
-        return view('store/cart', $this->sharedViewData([
-            'title'                 => 'Keranjang Belanja — Pop Fashion',
-            'items'                 => $items,
-            'subtotal'              => $subtotal,
-            'freeShippingThreshold' => CheckoutService::FREE_SHIPPING_THRESHOLD,
-        ]));
+        return view('store/cart', $this->buildCartViewData((int) session()->get('user_id')));
     }
 
     public function add(): RedirectResponse
@@ -76,19 +59,27 @@ class CartController extends BaseController
         return redirect()->to('/cart')->with('success', $product['name'] . ' (Size ' . $size . ') ditambahkan ke keranjang.');
     }
 
-    public function update(int $cartItemId): RedirectResponse
+    public function update(int $cartItemId): string|RedirectResponse
     {
         $userId    = (int) session()->get('user_id');
         $cartModel = new CartItemModel();
         $item      = $cartModel->where(['id' => $cartItemId, 'user_id' => $userId])->first();
+        $isHtmx    = $this->request->hasHeader('HX-Request');
 
         if (! $item) {
+            if ($isHtmx) {
+                return view('store/partials/cart_content', $this->buildCartViewData($userId, null, 'Item keranjang tidak ditemukan.', true));
+            }
+
             return redirect()->to('/cart')->with('error', 'Item keranjang tidak ditemukan.');
         }
 
         $quantity = (int) $this->request->getPost('quantity');
         if ($quantity <= 0) {
             $cartModel->delete($cartItemId);
+            if ($isHtmx) {
+                return view('store/partials/cart_content', $this->buildCartViewData($userId, 'Item dihapus dari keranjang.', null, true));
+            }
 
             return redirect()->to('/cart')->with('success', 'Item dihapus dari keranjang.');
         }
@@ -96,20 +87,57 @@ class CartController extends BaseController
         $productModel = new ProductModel();
         $product      = $productModel->find((int) $item['product_id']);
         if (! $product || $quantity > (int) $product['stock']) {
-            return redirect()->to('/cart')->with('error', 'Stok maksimal untuk produk ini adalah ' . ($product['stock'] ?? 0) . ' pcs.');
+            $errMsg = 'Stok maksimal untuk produk ini adalah ' . ($product['stock'] ?? 0) . ' pcs.';
+            if ($isHtmx) {
+                return view('store/partials/cart_content', $this->buildCartViewData($userId, null, $errMsg, true));
+            }
+
+            return redirect()->to('/cart')->with('error', $errMsg);
         }
 
         $cartModel->update($cartItemId, ['quantity' => $quantity]);
 
+        if ($isHtmx) {
+            return view('store/partials/cart_content', $this->buildCartViewData($userId, 'Jumlah produk berhasil diperbarui.', null, true));
+        }
+
         return redirect()->to('/cart')->with('success', 'Jumlah produk berhasil diperbarui.');
     }
 
-    public function remove(int $cartItemId): RedirectResponse
+    public function remove(int $cartItemId): string|RedirectResponse
     {
         $userId    = (int) session()->get('user_id');
         $cartModel = new CartItemModel();
         $cartModel->where(['id' => $cartItemId, 'user_id' => $userId])->delete();
 
+        if ($this->request->hasHeader('HX-Request')) {
+            return view('store/partials/cart_content', $this->buildCartViewData($userId, 'Produk dihapus dari keranjang.', null, true));
+        }
+
         return redirect()->to('/cart')->with('success', 'Produk dihapus dari keranjang.');
+    }
+
+    private function buildCartViewData(int $userId, ?string $htmxMessage = null, ?string $htmxError = null, bool $isHtmx = false): array
+    {
+        $cartModel = new CartItemModel();
+        $items     = $cartModel->getUserCart($userId);
+
+        $subtotal = 0;
+        foreach ($items as &$item) {
+            $item['unit_price'] = PricingService::unitPriceForSize((int) $item['price'], (string) $item['size']);
+            $item['line_total'] = $item['unit_price'] * (int) $item['quantity'];
+            $subtotal += $item['line_total'];
+        }
+        unset($item);
+
+        return $this->sharedViewData([
+            'title'                 => 'Keranjang Belanja — Pop Fashion',
+            'items'                 => $items,
+            'subtotal'              => $subtotal,
+            'freeShippingThreshold' => CheckoutService::FREE_SHIPPING_THRESHOLD,
+            'htmxMessage'           => $htmxMessage,
+            'htmxError'             => $htmxError,
+            'isHtmx'                => $isHtmx,
+        ]);
     }
 }

@@ -46,9 +46,9 @@
                                     <td class="ps-3">
                                         <form action="<?= site_url('admin/categories/' . $cat['id'] . '/update') ?>" method="post" class="d-grid gap-1">
                                             <?= csrf_field() ?>
-                                            <input type="text" name="name" value="<?= esc($cat['name']) ?>" class="form-control form-control-sm fw-semibold">
+                                            <input type="text" name="name" value="<?= esc($cat['name']) ?>" class="form-control form-control-sm fw-semibold" style="min-width: 160px;">
                                             <div class="d-flex gap-1">
-                                                <input type="text" name="description" value="<?= esc($cat['description']) ?>" class="form-control form-control-sm text-muted" placeholder="Deskripsi...">
+                                                <input type="text" name="description" value="<?= esc($cat['description']) ?>" class="form-control form-control-sm text-muted" style="min-width: 160px;" placeholder="Deskripsi...">
                                                 <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">Update</button>
                                             </div>
                                         </form>

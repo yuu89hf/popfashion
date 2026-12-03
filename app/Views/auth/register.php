@@ -12,11 +12,11 @@
         <form action="<?= site_url('register') ?>" method="post">
             <?= csrf_field() ?>
             <div class="row g-3">
-                <div class="col-md-6">
+                <div class="col-12 md:col-6">
                     <label class="tpl-label">Nama Lengkap</label>
                     <input type="text" name="name" value="<?= esc(old('name')) ?>" class="form-control" required>
                 </div>
-                <div class="col-md-6">
+                <div class="col-12 md:col-6">
                     <label class="tpl-label">No. Telepon / WA</label>
                     <input type="text" name="phone" value="<?= esc(old('phone')) ?>" class="form-control" placeholder="08xxxxxxxxxx" required>
                 </div>
@@ -28,11 +28,11 @@
                     <label class="tpl-label">Alamat Pengiriman</label>
                     <textarea name="address" rows="2" class="form-control" placeholder="Jalan, kecamatan, kota, kode pos" required><?= esc(old('address')) ?></textarea>
                 </div>
-                <div class="col-md-6">
+                <div class="col-12 md:col-6">
                     <label class="tpl-label">Password</label>
                     <input type="password" name="password" class="form-control" placeholder="Min. 6 karakter" required>
                 </div>
-                <div class="col-md-6">
+                <div class="col-12 md:col-6">
                     <label class="tpl-label">Konfirmasi Password</label>
                     <input type="password" name="password_confirm" class="form-control" required>
                 </div>

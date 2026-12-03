@@ -4,24 +4,20 @@
 
 <div class="card card-outline card-primary">
     <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <form action="<?= site_url('admin/products') ?>" method="get" class="d-flex gap-2">
-            <input type="search" name="q" value="<?= esc($activeSearch) ?>" class="form-control form-control-sm" placeholder="Cari produk / SKU..." style="min-width: 240px;">
-            <button type="submit" class="btn btn-sm btn-dark">Cari</button>
-        </form>
+        <h3 class="card-title mb-0">Daftar Produk &amp; Stok</h3>
         <a href="<?= site_url('admin/products/create') ?>" class="btn btn-sm btn-primary ms-auto">
             <i class="bi bi-plus-lg me-1"></i>Tambah Produk
         </a>
     </div>
     <div class="card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
+        <table class="table table-hover align-middle mb-0 <?= ! empty($products) ? 'pf-datatable' : '' ?> w-100">
                 <thead class="table-light small text-uppercase">
                     <tr>
-                        <th class="ps-3">Produk</th>
-                        <th>Kategori</th>
-                        <th class="text-end">Harga</th>
-                        <th style="width: 175px;">Kelola Stok</th>
-                        <th class="pe-3 text-end">Aksi</th>
+                        <th class="ps-3 all">Produk</th>
+                        <th class="min-tablet">Kategori</th>
+                        <th class="text-end all">Harga</th>
+                        <th style="width: 175px;" data-orderable="false" class="min-tablet-l">Kelola Stok</th>
+                        <th class="pe-3 text-end all" data-orderable="false">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -61,7 +57,6 @@
                     <?php endforeach; ?>
                 </tbody>
             </table>
-        </div>
     </div>
 </div>
 

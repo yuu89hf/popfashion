@@ -18,14 +18,20 @@ class ProductController extends BaseController
         $categorySlug = $this->request->getGet('category');
         $sort         = $this->request->getGet('sort');
 
-        return view('store/products', $this->sharedViewData([
+        $viewData = $this->sharedViewData([
             'title'          => 'Katalog Produk — Pop Fashion',
             'products'       => $productModel->getCatalog($search, $categorySlug, $sort),
             'categories'     => $categoryModel->getWithProductCounts(),
             'activeSearch'   => (string) ($search ?? ''),
             'activeCategory' => (string) ($categorySlug ?? ''),
             'activeSort'     => (string) ($sort ?? 'newest'),
-        ]));
+        ]);
+
+        if ($this->request->hasHeader('HX-Request')) {
+            return view('store/partials/product_grid', $viewData);
+        }
+
+        return view('store/products', $viewData);
     }
 
     public function show(string $slug): string

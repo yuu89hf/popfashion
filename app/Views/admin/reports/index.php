@@ -13,18 +13,18 @@
 <div class="card mb-4 no-print">
     <div class="card-body">
         <form action="<?= site_url('admin/reports') ?>" method="get" class="row g-2 align-items-end">
-            <div class="col-sm-4 col-md-3">
+            <div class="col-6 col-md-3">
                 <label class="form-label small fw-semibold mb-1">Dari Tanggal</label>
                 <input type="date" name="start" value="<?= esc($startDate) ?>" class="form-control form-control-sm">
             </div>
-            <div class="col-sm-4 col-md-3">
+            <div class="col-6 col-md-3">
                 <label class="form-label small fw-semibold mb-1">Sampai Tanggal</label>
                 <input type="date" name="end" value="<?= esc($endDate) ?>" class="form-control form-control-sm">
             </div>
-            <div class="col-sm-4 col-md-6 d-flex flex-wrap gap-2">
+            <div class="col-12 col-md-6 d-flex flex-wrap gap-2">
                 <button type="submit" class="btn btn-sm btn-dark">Filter</button>
                 <a href="<?= site_url('admin/reports') ?>" class="btn btn-sm btn-outline-secondary">Reset</a>
-                <div class="ms-auto d-flex gap-2">
+                <div class="ms-md-auto d-flex flex-wrap gap-2">
                     <a href="<?= esc($exportUrl) ?>" class="btn btn-sm btn-outline-success">
                         <i class="bi bi-file-earmark-spreadsheet me-1"></i>Export CSV
                     </a>
@@ -144,17 +144,16 @@
         <div class="small text-muted ms-auto">Dicetak: <?= date('d M Y H:i') ?></div>
     </div>
     <div class="card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
+            <table class="table table-hover align-middle mb-0 <?= ! empty($transactions) ? 'pf-datatable' : '' ?> w-100">
                 <thead class="table-light small text-uppercase">
                     <tr>
-                        <th class="ps-3">Kode</th>
-                        <th>Tanggal</th>
-                        <th>Pelanggan</th>
-                        <th>Metode Bayar</th>
-                        <th>Bayar</th>
-                        <th>Status</th>
-                        <th class="pe-3 text-end">Total</th>
+                        <th class="ps-3 all">Kode</th>
+                        <th class="min-tablet">Tanggal</th>
+                        <th class="min-tablet">Pelanggan</th>
+                        <th class="min-desktop">Metode Bayar</th>
+                        <th class="min-tablet-l">Bayar</th>
+                        <th class="all">Status</th>
+                        <th class="pe-3 text-end all">Total</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -190,7 +189,6 @@
                     <?php endif; ?>
                 </tbody>
             </table>
-        </div>
     </div>
 </div>
 

@@ -21,7 +21,7 @@ Dokumen ini disusun sesuai ketentuan **Bagian D (Tahapan Pengerjaan)** dan **Bag
 
 * **Backend Framework:** CodeIgniter `v4.7.6` (PHP `8.3.33`, arsitektur MVC + Service layer)
 * **Database:** SQLite3 (`writable/database/pop_fashion.sqlite`) dengan `foreignKeys = true`
-* **Frontend UI/UX:** Bootstrap `6.0.0-alpha.2` (lokal) + custom stylesheet editorial minimalis `public/assets/css/pop-fashion.css` (Storefront) & **AdminLTE `v4.10.4`** (Admin Console)
+* **Frontend UI/UX:** Bootstrap `6.0.0-alpha.2` (lokal, termasuk native `<dialog class="drawer">` menu mobile) + custom stylesheet editorial minimalis `public/assets/css/pop-fashion.css`, **HTMX `2.0.4`** (live search/filter & live cart), **Swiper `11`** (touch-swipe slider), **GLightbox `3.3.0`** (pinch-to-zoom lookbook), & **AdminLTE `v4.10.4`** + **DataTables `2.1.8` Responsive** (Admin Console)
 * **Media Aset:** Seluruh 15 aset gambar produk & size chart dalam format `.webp`
 * **Keamanan Aplikasi:**
   * Password hashing menggunakan `password_hash(..., PASSWORD_DEFAULT)` dan `password_verify()`
@@ -179,12 +179,12 @@ flowchart LR
 ## 6. Hasil Pengujian & Kendala Pengembangan
 
 ### Hasil Pengujian Otomatis (`php tests/e2e_feature_test.php`)
-* **Total Pengujian:** `61 passed, 0 failed`
+* **Total Pengujian:** `73 passed, 0 failed`
 * **Cakupan Pengujian Terverifikasi:**
   1. **Unit PricingService & Server Boot (6/6):** Verifikasi penyesuaian harga ukuran `S`, `M`, `L`, `XL`, dan `2XL` serta kesiapan server lokal.
-  2. **Public Storefront & Assets (17/17):** Route `/`, `/about`, `/gallery` (14 foto), pencarian, filter kategori, detail produk + Size Chart WebP, serta aset CSS/Bootstrap/AdminLTE.
+  2. **Public Storefront, Assets & HTMX Catalog (27/27):** Route `/`, `/about`, `/gallery` (14 foto), pencarian, filter kategori, detail produk + Size Chart WebP, seluruh aset lokal (`Bootstrap`, `HTMX`, `Swiper`, `GLightbox`, `AdminLTE`, `DataTables`), serta respons partial `HX-Request` pada `/products`.
   3. **Security & Auth Guards (3/3):** Redirect unauthenticated `/cart` & `/admin/dashboard` (`302`), serta penolakan `POST /login` tanpa token CSRF (`403`).
-  4. **Customer End-to-End Flow (16/16):** Registrasi akun baru, tambah ke keranjang size `XL` (`Rp 444.000 × 2 = Rp 888.000`), update qty, checkout Express (`Rp 474.000`), simulasi bayar (`Lunas`), pengurangan stok SQLite atomik (`18 → 17`), serta pemblokiran akses customer ke `/admin/dashboard`.
+  4. **Customer End-to-End Flow & HTMX Cart (18/18):** Registrasi akun baru, tambah ke keranjang size `XL` (`Rp 444.000 × 2 = Rp 888.000`), update qty via HTMX (`HX-Request` partial + OOB navbar badge sync), checkout Express (`Rp 474.000`), simulasi bayar (`Lunas`), pengurangan stok SQLite atomik (`18 → 17`), serta pemblokiran akses customer ke `/admin/dashboard`.
   5. **Admin End-to-End Flow (19/19):** Login admin, dashboard AdminLTE v4 KPI, tambah produk, update stok ke `25`, hapus produk uji, update status pesanan ke `completed`, akses kategori/pelanggan/laporan, dan verifikasi header `text/csv` + isi kode order pada endpoint export CSV.
 
 ### Kendala Pengembangan & Solusi

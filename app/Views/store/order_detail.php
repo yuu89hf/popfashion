@@ -10,32 +10,29 @@
 ?>
 
 <div class="tpl-container">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 no-print">
+    <div class="d-flex flex-column sm:flex-row justify-content-between align-items-stretch sm:align-items-center gap-3 mb-4 no-print">
         <a href="<?= site_url('orders') ?>" class="btn-line">&larr; Riwayat Pesanan</a>
-        <div class="d-flex gap-2">
+        <div class="d-grid sm:d-flex gap-2">
             <?php if ($order['payment_status'] === 'unpaid' && $order['order_status'] !== 'cancelled'): ?>
                 <form action="<?= site_url('orders/' . $order['order_code'] . '/pay') ?>" method="post">
                     <?= csrf_field() ?>
-                    <button type="submit" class="btn btn-sm btn-pf-amber">Simulasi Konfirmasi Bayar Sekarang</button>
+                    <button type="submit" class="btn btn-sm btn-pf-amber w-100">Simulasi Konfirmasi Bayar Sekarang</button>
                 </form>
             <?php endif; ?>
             <button type="button" onclick="window.print()" class="btn btn-sm btn-pf-dark">Cetak Bukti Transaksi</button>
         </div>
     </div>
 
-    <div class="pf-card p-4 p-md-5">
+    <div class="pf-card p-3 md:p-5">
         <!-- Header Invoice -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 pb-4 border-bottom">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 mb-2">
-                    <span class="pf-brand-mark">P!</span>
-                    <span class="fw-bold fs-5">Pop Fashion</span>
-                </div>
+                <div class="fw-bold" style="font-size: 16px; letter-spacing: 5px; text-transform: uppercase;">POP FASHION</div>
                 <div class="small text-muted">Bukti Transaksi &amp; Detail Pesanan Resmi</div>
                 <div class="fw-bold fs-4 pf-mono mt-1"><?= esc($order['order_code']) ?></div>
             </div>
-            <div class="text-md-end">
-                <div class="mb-2 d-flex flex-wrap gap-2 justify-content-md-end">
+            <div class="md:text-end">
+                <div class="mb-2 d-flex flex-wrap gap-2 md:justify-content-end">
                     <span class="pf-badge <?= $payBadge['class'] ?>">Pembayaran: <?= esc($payBadge['label']) ?></span>
                     <span class="pf-badge <?= $ordBadge['class'] ?>">Pesanan: <?= esc($ordBadge['label']) ?></span>
                 </div>
@@ -52,8 +49,8 @@
                 <div class="row g-2 text-center">
                     <?php foreach ($stepKeys as $i => $key): ?>
                         <?php $reached = ($curIdx !== false && $i <= $curIdx); ?>
-                        <div class="col-3">
-                            <div class="p-2 rounded-3 small fw-semibold <?= $reached ? 'bg-dark text-white' : 'bg-light text-muted border' ?>">
+                        <div class="col-6 sm:col-3">
+                            <div class="p-2 small fw-semibold <?= $reached ? 'bg-dark text-white' : 'bg-light text-muted border' ?>">
                                 <?= ($i + 1) . '. ' . esc($steps[$key]) ?>
                             </div>
                         </div>
@@ -64,7 +61,7 @@
 
         <!-- Recipient & Shipping Info -->
         <div class="row g-4 py-4 border-bottom">
-            <div class="col-md-6">
+            <div class="col-12 md:col-6">
                 <div class="small text-uppercase text-muted fw-bold mb-2">Alamat Pengiriman</div>
                 <div class="fw-bold"><?= esc($order['recipient_name']) ?></div>
                 <div class="small text-muted mb-1"><?= esc($order['recipient_phone']) ?></div>
@@ -73,12 +70,12 @@
                     <div class="small text-muted mt-2"><strong>Catatan:</strong> <?= esc($order['notes']) ?></div>
                 <?php endif; ?>
             </div>
-            <div class="col-md-6">
+            <div class="col-12 md:col-6">
                 <div class="small text-uppercase text-muted fw-bold mb-2">Pengiriman &amp; Pembayaran</div>
                 <div class="small mb-1"><strong>Kurir:</strong> <?= esc($order['shipping_method']) ?></div>
                 <div class="small mb-2"><strong>Metode Bayar:</strong> <?= esc($order['payment_method']) ?></div>
                 <?php if ($order['payment_status'] === 'unpaid' && $order['order_status'] !== 'cancelled'): ?>
-                    <div class="p-3 rounded-3 bg-light border small">
+                    <div class="p-3 bg-light border small">
                         <div class="fw-semibold text-dark mb-1">Instruksi Pembayaran (Simulasi)</div>
                         <div>Klik tombol <strong>"Simulasi Konfirmasi Bayar Sekarang"</strong> di kanan atas untuk menandai transaksi sebagai <strong>Lunas</strong> secara langsung.</div>
                     </div>
@@ -114,7 +111,7 @@
 
         <!-- Totals -->
         <div class="row justify-content-end pt-3 border-top">
-            <div class="col-md-5">
+            <div class="col-12 md:col-5">
                 <div class="d-flex justify-content-between mb-2 small">
                     <span class="text-muted">Subtotal Produk</span>
                     <span class="pf-price fw-semibold"><?= format_rupiah($order['subtotal']) ?></span>

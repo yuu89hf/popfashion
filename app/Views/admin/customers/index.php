@@ -7,15 +7,14 @@
         <h3 class="card-title mb-0">Daftar Pelanggan Terdaftar</h3>
     </div>
     <div class="card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
+            <table class="table table-hover align-middle mb-0 <?= ! empty($customers) ? 'pf-datatable' : '' ?> w-100">
                 <thead class="table-light small text-uppercase">
                     <tr>
-                        <th class="ps-3">Nama Pelanggan</th>
-                        <th>Email &amp; Telepon</th>
-                        <th>Alamat</th>
-                        <th class="text-center">Pesanan</th>
-                        <th class="pe-3 text-end">Total Belanja</th>
+                        <th class="ps-3 all">Nama Pelanggan</th>
+                        <th class="min-tablet">Email &amp; Telepon</th>
+                        <th class="min-desktop">Alamat</th>
+                        <th class="text-center min-tablet">Pesanan</th>
+                        <th class="pe-3 text-end all">Total Belanja</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -40,7 +39,6 @@
                     <?php endif; ?>
                 </tbody>
             </table>
-        </div>
     </div>
 </div>
 

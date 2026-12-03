@@ -6,12 +6,22 @@
     <title><?= esc($title ?? 'Admin Console — Pop Fashion') ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" crossorigin="anonymous" />
     <link rel="stylesheet" href="<?= base_url('assets/adminlte/css/adminlte.min.css') ?>" />
+    <link rel="stylesheet" href="<?= base_url('assets/datatables/dataTables.bootstrap5.min.css') ?>" />
+    <link rel="stylesheet" href="<?= base_url('assets/datatables/responsive.bootstrap5.min.css') ?>" />
     <style>
         .pf-price, .pf-tabular, .pf-mono { font-variant-numeric: tabular-nums; }
+        .dt-container { padding: 1rem; }
+        table.dataTable td, table.dataTable th { vertical-align: middle; }
+        @media (max-width: 575.98px) {
+            .dt-container { padding: 0.75rem; }
+            .small-box .inner h3 { font-size: 1.25rem !important; }
+        }
         @media print {
-            .no-print, .app-header, .app-sidebar, .app-footer, .app-content-header {
+            .no-print, .app-header, .app-sidebar, .app-footer, .app-content-header,
+            .dt-search, .dt-length, .dt-info, .dt-paging {
                 display: none !important;
             }
+            .dt-container { padding: 0 !important; }
             .app-wrapper, .app-main {
                 margin-left: 0 !important;
                 padding-top: 0 !important;
@@ -30,6 +40,9 @@
                     <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Toggle sidebar">
                         <i class="bi bi-list"></i>
                     </a>
+                </li>
+                <li class="nav-item d-md-none">
+                    <a href="<?= site_url('admin/dashboard') ?>" class="nav-link fw-semibold">Pop Fashion Admin</a>
                 </li>
                 <li class="nav-item d-none d-md-block">
                     <a href="<?= site_url('admin/dashboard') ?>" class="nav-link">Dashboard</a>
@@ -176,8 +189,35 @@
     </footer>
 </div>
 
-<script src="<?= base_url('assets/bootstrap/js/bootstrap.bundle.min.js') ?>"></script>
+<script type="module" src="<?= base_url('assets/bootstrap/js/bootstrap.bundle.min.js') ?>"></script>
 <script src="<?= base_url('assets/adminlte/js/adminlte.min.js') ?>"></script>
+<script src="<?= base_url('assets/datatables/jquery.min.js') ?>"></script>
+<script src="<?= base_url('assets/datatables/dataTables.min.js') ?>"></script>
+<script src="<?= base_url('assets/datatables/dataTables.bootstrap5.min.js') ?>"></script>
+<script src="<?= base_url('assets/datatables/dataTables.responsive.min.js') ?>"></script>
+<script src="<?= base_url('assets/datatables/responsive.bootstrap5.min.js') ?>"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (window.jQuery && jQuery.fn.DataTable) {
+        jQuery('.pf-datatable').each(function () {
+            jQuery(this).DataTable({
+                responsive: true,
+                autoWidth: false,
+                pageLength: 10,
+                ordering: true,
+                language: {
+                    search: 'Cari:',
+                    lengthMenu: 'Tampilkan _MENU_',
+                    info: 'Menampilkan _START_-_END_ dari _TOTAL_',
+                    infoEmpty: 'Tidak ada data',
+                    zeroRecords: 'Data tidak ditemukan',
+                    paginate: { next: '›', previous: '‹' }
+                }
+            });
+        });
+    }
+});
+</script>
 <?= $this->renderSection('scripts') ?>
 </body>
 </html>
