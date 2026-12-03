@@ -1,0 +1,53 @@
+#--------------------------------------------------------------------
+# Environment & Secrets
+#--------------------------------------------------------------------
+.env
+*.env.local
+
+#--------------------------------------------------------------------
+# Composer & Build Artifacts
+#--------------------------------------------------------------------
+/vendor/
+/build/
+.phpunit.cache/
+.phpunit.result.cache
+
+#--------------------------------------------------------------------
+# CodeIgniter 4 Writable Runtime Directories
+#--------------------------------------------------------------------
+/writable/cache/*
+!/writable/cache/index.html
+!/writable/cache/.htaccess
+
+/writable/debugbar/*
+!/writable/debugbar/.htaccess
+
+/writable/logs/*
+!/writable/logs/index.html
+!/writable/logs/.htaccess
+
+/writable/session/*
+!/writable/session/index.html
+!/writable/session/.htaccess
+
+/writable/uploads/*
+!/writable/uploads/index.html
+!/writable/uploads/.htaccess
+
+# SQLite database files (recreated via php spark migrate && php spark db:seed PopFashionSeeder)
+/writable/database/*.sqlite
+/writable/database/*.sqlite-*
+/writable/database/*.db
+*.bak_test
+
+#--------------------------------------------------------------------
+# OS & IDE Files
+#--------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
