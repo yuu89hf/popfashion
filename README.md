@@ -26,13 +26,6 @@ Aplikasi e-commerce sederhana berbasis **CodeIgniter 4** dan **SQLite3**.
    ```
    Lalu buka `http://<IP-Laptop>:8080` di browser HP.
 
-## Akun Demo
-
-| Peran | URL Login | Email | Password |
-| :--- | :--- | :--- | :--- |
-| Pembeli | `/login` | `customer@popfashion.id` | `customer123` |
-| Admin | `/admin/login` | `admin@popfashion.id` | `admin123` |
-
 ## Fitur Utama
 
 ### Pembeli
