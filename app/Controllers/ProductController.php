@@ -19,7 +19,7 @@ class ProductController extends BaseController
         $sort         = $this->request->getGet('sort');
 
         $viewData = $this->sharedViewData([
-            'title'          => 'Katalog Produk — Pop Fashion',
+            'title'          => 'Katalog Produk - Pop Fashion',
             'products'       => $productModel->getCatalog($search, $categorySlug, $sort),
             'categories'     => $categoryModel->getWithProductCounts(),
             'activeSearch'   => (string) ($search ?? ''),
@@ -57,7 +57,7 @@ class ProductController extends BaseController
         }
 
         return view('store/product_detail', $this->sharedViewData([
-            'title'           => $product['name'] . ' — Pop Fashion',
+            'title'           => $product['name'] . ' - Pop Fashion',
             'product'         => $product,
             'sizes'           => $sizes,
             'sizeAdjustments' => PricingService::SIZE_ADJUSTMENTS,

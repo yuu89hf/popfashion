@@ -3,7 +3,7 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><?= esc($title ?? 'Admin Console — Pop Fashion') ?></title>
+    <title><?= esc($title ?? 'Admin Console - Pop Fashion') ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" crossorigin="anonymous" />
     <link rel="stylesheet" href="<?= base_url('assets/adminlte/css/adminlte.min.css') ?>" />
     <link rel="stylesheet" href="<?= base_url('assets/datatables/dataTables.bootstrap5.min.css') ?>" />
@@ -53,6 +53,11 @@
             </ul>
 
             <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <li class="nav-item d-md-none">
+                    <a href="<?= site_url('/') ?>" class="btn btn-sm btn-outline-secondary" aria-label="Lihat Toko" title="Lihat Toko">
+                        <i class="bi bi-shop"></i><span class="d-none d-sm-inline ms-1">Toko</span>
+                    </a>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#" data-lte-toggle="fullscreen" aria-label="Toggle fullscreen">
                         <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
@@ -128,6 +133,14 @@
                             <p>Laporan Penjualan</p>
                         </a>
                     </li>
+
+                    <li class="nav-header">TOKO</li>
+                    <li class="nav-item">
+                        <a href="<?= site_url('/') ?>" class="nav-link">
+                            <i class="nav-icon bi bi-shop"></i>
+                            <p>Lihat Toko</p>
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </div>
@@ -185,7 +198,6 @@
     <footer class="app-footer no-print">
         <div class="float-end d-none d-sm-inline">AdminLTE v4.10.4</div>
         <strong>Copyright &copy; <?= date('Y') ?> <a href="<?= site_url('/') ?>" class="text-decoration-none">Pop Fashion</a>.</strong>
-        UAS E-Commerce &mdash; CodeIgniter 4 &amp; SQLite3.
     </footer>
 </div>
 

@@ -83,7 +83,7 @@
                         <?php foreach ($items as $item): ?>
                             <div class="d-flex justify-content-between align-items-center gap-2">
                                 <div class="d-flex align-items-center gap-2">
-                                    <img src="<?= product_image_url($item['image']) ?>" alt="<?= esc($item['name']) ?>" class="rounded border object-fit-cover" style="width: 48px; height: 56px;">
+                                    <img src="<?= product_image_url($item['image']) ?>" alt="<?= esc($item['name']) ?>" class="rounded border object-fit-cover" style="width: 48px; height: 60px;">
                                     <div>
                                         <div class="small fw-semibold"><?= esc($item['name']) ?></div>
                                         <div class="small text-muted">Size <?= esc($item['size']) ?> &times; <?= (int) $item['quantity'] ?></div>

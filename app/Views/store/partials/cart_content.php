@@ -46,7 +46,7 @@
                             <tr>
                                 <td class="ps-2 md:ps-4" style="padding-left: 12px;">
                                     <div class="d-flex align-items-start md:align-items-center gap-2">
-                                        <img src="<?= product_image_url($item['image']) ?>" alt="<?= esc($item['name']) ?>" class="border object-fit-cover flex-shrink-0" style="width: 52px; height: 64px;">
+                                        <img src="<?= product_image_url($item['image']) ?>" alt="<?= esc($item['name']) ?>" class="border object-fit-cover flex-shrink-0" style="width: 52px; height: 65px;">
                                         <div class="min-w-0">
                                             <a href="<?= site_url('products/' . $item['slug']) ?>" class="fw-semibold text-dark text-decoration-none d-block small">
                                                 <?= esc($item['name']) ?>

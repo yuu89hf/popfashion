@@ -7,17 +7,17 @@
     $steps    = ['pending' => 'Menunggu', 'processing' => 'Diproses', 'shipped' => 'Dikirim', 'completed' => 'Selesai'];
     $stepKeys = array_keys($steps);
     $curIdx   = array_search($order['order_status'], $stepKeys, true);
+    $isCod    = str_contains(strtolower((string) $order['payment_method']), 'cod');
 ?>
 
 <div class="tpl-container">
     <div class="d-flex flex-column sm:flex-row justify-content-between align-items-stretch sm:align-items-center gap-3 mb-4 no-print">
         <a href="<?= site_url('orders') ?>" class="btn-line">&larr; Riwayat Pesanan</a>
         <div class="d-grid sm:d-flex gap-2">
-            <?php if ($order['payment_status'] === 'unpaid' && $order['order_status'] !== 'cancelled'): ?>
-                <form action="<?= site_url('orders/' . $order['order_code'] . '/pay') ?>" method="post">
-                    <?= csrf_field() ?>
-                    <button type="submit" class="btn btn-sm btn-pf-amber w-100">Simulasi Konfirmasi Bayar Sekarang</button>
-                </form>
+            <?php if ($order['payment_status'] === 'unpaid' && ! in_array($order['order_status'], ['cancelled', 'completed'], true) && ! $isCod): ?>
+                <button type="button" class="btn btn-sm btn-pf-amber w-100" data-bs-toggle="dialog" data-bs-target="#confirmPayModal">
+                    Konfirmasi Pembayaran
+                </button>
             <?php endif; ?>
             <button type="button" onclick="window.print()" class="btn btn-sm btn-pf-dark">Cetak Bukti Transaksi</button>
         </div>
@@ -48,10 +48,13 @@
             <div class="py-4 border-bottom">
                 <div class="row g-2 text-center">
                     <?php foreach ($stepKeys as $i => $key): ?>
-                        <?php $reached = ($curIdx !== false && $i <= $curIdx); ?>
+                        <?php
+                            $reached   = ($curIdx !== false && $i <= $curIdx);
+                            $isCurrent = ($curIdx !== false && $i === $curIdx);
+                        ?>
                         <div class="col-6 sm:col-3">
-                            <div class="p-2 small fw-semibold <?= $reached ? 'bg-dark text-white' : 'bg-light text-muted border' ?>">
-                                <?= ($i + 1) . '. ' . esc($steps[$key]) ?>
+                            <div class="p-2 small fw-semibold border bg-light <?= $isCurrent ? 'text-dark' : 'text-muted' ?>">
+                                <?= $reached ? '&#10003; ' : '' ?><?= ($i + 1) . '. ' . esc($steps[$key]) ?>
                             </div>
                         </div>
                     <?php endforeach; ?>
@@ -74,10 +77,14 @@
                 <div class="small text-uppercase text-muted fw-bold mb-2">Pengiriman &amp; Pembayaran</div>
                 <div class="small mb-1"><strong>Kurir:</strong> <?= esc($order['shipping_method']) ?></div>
                 <div class="small mb-2"><strong>Metode Bayar:</strong> <?= esc($order['payment_method']) ?></div>
-                <?php if ($order['payment_status'] === 'unpaid' && $order['order_status'] !== 'cancelled'): ?>
+                <?php if ($order['payment_status'] === 'unpaid' && ! in_array($order['order_status'], ['cancelled', 'completed'], true)): ?>
                     <div class="p-3 bg-light border small">
-                        <div class="fw-semibold text-dark mb-1">Instruksi Pembayaran (Simulasi)</div>
-                        <div>Klik tombol <strong>"Simulasi Konfirmasi Bayar Sekarang"</strong> di kanan atas untuk menandai transaksi sebagai <strong>Lunas</strong> secara langsung.</div>
+                        <div class="fw-semibold text-dark mb-1">Cara Pembayaran</div>
+                        <?php if ($isCod): ?>
+                            <div>Siapkan uang tunai sebesar <strong><?= format_rupiah($order['total_amount']) ?></strong> untuk dibayar ke kurir saat pesanan tiba.</div>
+                        <?php else: ?>
+                            <div>Klik tombol <strong>"Konfirmasi Pembayaran"</strong> di atas, lalu cek detail tagihan sebelum konfirmasi.</div>
+                        <?php endif; ?>
                     </div>
                 <?php endif; ?>
             </div>
@@ -129,5 +136,36 @@
         </div>
     </div>
 </div>
+
+<?php if ($order['payment_status'] === 'unpaid' && ! in_array($order['order_status'], ['cancelled', 'completed'], true) && ! $isCod): ?>
+    <dialog class="dialog" id="confirmPayModal" aria-labelledby="confirmPayLabel">
+        <div class="dialog-header bg-dark text-white">
+            <h5 class="dialog-title text-uppercase" style="font-size: 13px; letter-spacing: 2px;" id="confirmPayLabel">Konfirmasi Pembayaran</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="dialog" aria-label="Close"></button>
+        </div>
+        <div class="dialog-body p-4">
+            <p class="small text-muted mb-3">Pastikan pembayaran sudah kamu lakukan sebelum melanjutkan. Status pesanan tidak dapat dibatalkan setelah dibayar.</p>
+            <div class="border bg-light p-3 mb-4 small">
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="text-muted">Kode Pesanan</span>
+                    <strong class="pf-mono"><?= esc($order['order_code']) ?></strong>
+                </div>
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="text-muted">Metode</span>
+                    <span><?= esc($order['payment_method']) ?></span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted">Total Bayar</span>
+                    <strong class="pf-price"><?= format_rupiah($order['total_amount']) ?></strong>
+                </div>
+            </div>
+            <form action="<?= site_url('orders/' . $order['order_code'] . '/pay') ?>" method="post" class="d-flex gap-2 justify-content-end">
+                <?= csrf_field() ?>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-0 px-3" data-bs-dismiss="dialog">Batal</button>
+                <button type="submit" class="btn btn-sm btn-pf-amber px-4">Ya, Sudah Dibayar</button>
+            </form>
+        </div>
+    </dialog>
+<?php endif; ?>
 
 <?= $this->endSection() ?>

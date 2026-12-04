@@ -14,7 +14,7 @@ class AuthController extends BaseController
         }
 
         return view('auth/login', $this->sharedViewData([
-            'title' => 'Masuk Akun — Pop Fashion',
+            'title' => 'Masuk Akun - Pop Fashion',
         ]));
     }
 
@@ -55,7 +55,7 @@ class AuthController extends BaseController
         }
 
         return view('auth/register', $this->sharedViewData([
-            'title' => 'Daftar Akun — Pop Fashion',
+            'title' => 'Daftar Akun - Pop Fashion',
         ]));
     }
 
@@ -99,7 +99,7 @@ class AuthController extends BaseController
         }
 
         return view('auth/admin_login', $this->sharedViewData([
-            'title' => 'Admin Login — Pop Fashion Console',
+            'title' => 'Admin Login - Pop Fashion Console',
         ]));
     }
 

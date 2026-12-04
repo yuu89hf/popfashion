@@ -77,25 +77,32 @@
                 <h3 class="card-title mb-0">Perbarui Status Pesanan</h3>
             </div>
             <div class="card-body">
-                <form action="<?= site_url('admin/orders/' . $order['order_code'] . '/status') ?>" method="post">
+                <?php $isFinalOrder = in_array($order['order_status'], ['completed', 'cancelled'], true); ?>
+                <?php if ($isFinalOrder): ?>
+                    <div class="alert alert-secondary small mb-3">
+                        Status pesanan sudah final (<strong><?= esc($orderStatuses[$order['order_status']] ?? $order['order_status']) ?></strong>) dan tidak bisa diubah lagi.
+                    </div>
+                <?php endif; ?>
+                <form action="<?= site_url('admin/orders/' . $order['order_code'] . '/status') ?>" method="post" onsubmit="return confirm('Simpan perubahan status pesanan ini?');">
                     <?= csrf_field() ?>
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Status Pembayaran</label>
-                        <select name="payment_status" class="form-select">
+                        <select name="payment_status" class="form-select" <?= $isFinalOrder ? 'disabled' : '' ?>>
                             <?php foreach ($paymentStatuses as $key => $label): ?>
-                                <option value="<?= esc($key) ?>" <?= $order['payment_status'] === $key ? 'selected' : '' ?>><?= esc($label) ?></option>
+                                <?php $disablePayOpt = ($order['payment_status'] === 'paid' && $key === 'unpaid'); ?>
+                                <option value="<?= esc($key) ?>" <?= $order['payment_status'] === $key ? 'selected' : '' ?> <?= $disablePayOpt ? 'disabled' : '' ?>><?= esc($label) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
                     <div class="mb-4">
                         <label class="form-label small fw-semibold">Status Pesanan</label>
-                        <select name="order_status" class="form-select">
+                        <select name="order_status" class="form-select" <?= $isFinalOrder ? 'disabled' : '' ?>>
                             <?php foreach ($orderStatuses as $key => $label): ?>
                                 <option value="<?= esc($key) ?>" <?= $order['order_status'] === $key ? 'selected' : '' ?>><?= esc($label) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
-                    <button type="submit" class="btn btn-primary w-100">Simpan Status</button>
+                    <button type="submit" class="btn btn-primary w-100" <?= $isFinalOrder ? 'disabled' : '' ?>>Simpan Status</button>
                 </form>
             </div>
         </div>

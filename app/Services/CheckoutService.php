@@ -24,11 +24,11 @@ class CheckoutService
     public const PAYMENT_METHODS = [
         'bank_transfer' => [
             'label' => 'Transfer Bank (BCA / Mandiri)',
-            'desc'  => 'Rekening Virtual Account otomatis — verifikasi instan (simulasi).',
+            'desc'  => 'Transfer ke nomor rekening yang muncul setelah pesan.',
         ],
         'qris' => [
             'label' => 'QRIS / E-Wallet (GoPay / OVO / DANA)',
-            'desc'  => 'Scan QRIS nasional — konfirmasi pembayaran langsung.',
+            'desc'  => 'Scan kode QR untuk bayar lebih cepat.',
         ],
         'cod' => [
             'label' => 'COD (Bayar di Tempat)',

@@ -14,7 +14,7 @@ class CategoryController extends BaseController
         $categoryModel = new CategoryModel();
 
         return view('admin/categories/index', $this->sharedViewData([
-            'title'      => 'Kelola Kategori — Pop Fashion Console',
+            'title'      => 'Kelola Kategori - Pop Fashion Console',
             'activeMenu' => 'categories',
             'categories' => $categoryModel->getWithProductCounts(),
         ]));

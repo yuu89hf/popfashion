@@ -12,7 +12,7 @@ class CustomerController extends BaseController
         $userModel = new UserModel();
 
         return view('admin/customers/index', $this->sharedViewData([
-            'title'      => 'Data Pelanggan — Pop Fashion Console',
+            'title'      => 'Data Pelanggan - Pop Fashion Console',
             'activeMenu' => 'customers',
             'customers'  => $userModel->getCustomersWithOrderStats(),
         ]));

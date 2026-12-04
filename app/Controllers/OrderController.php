@@ -18,7 +18,7 @@ class OrderController extends BaseController
             ->findAll();
 
         return view('store/orders', $this->sharedViewData([
-            'title'  => 'Riwayat Transaksi & Pesanan — Pop Fashion',
+            'title'  => 'Riwayat Transaksi & Pesanan - Pop Fashion',
             'orders' => $orders,
         ]));
     }
@@ -37,7 +37,7 @@ class OrderController extends BaseController
         $items          = $orderItemModel->getByOrderId((int) $order['id']);
 
         return view('store/order_detail', $this->sharedViewData([
-            'title' => 'Invoice ' . $order['order_code'] . ' — Pop Fashion',
+            'title' => 'Invoice ' . $order['order_code'] . ' - Pop Fashion',
             'order' => $order,
             'items' => $items,
         ]));
@@ -54,6 +54,16 @@ class OrderController extends BaseController
 
         if (! $order) {
             return redirect()->to('/orders')->with('error', 'Pesanan tidak ditemukan.');
+        }
+
+        if (in_array($order['order_status'], ['cancelled', 'completed'], true)) {
+            return redirect()->to('/orders/' . $orderCode)
+                ->with('error', 'Pesanan yang sudah selesai atau dibatalkan tidak dapat dibayar.');
+        }
+
+        if (str_contains(strtolower((string) $order['payment_method']), 'cod')) {
+            return redirect()->to('/orders/' . $orderCode)
+                ->with('error', 'Pesanan COD dibayar langsung ke kurir saat barang tiba.');
         }
 
         if ($order['payment_status'] === 'paid') {

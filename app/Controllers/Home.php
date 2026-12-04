@@ -13,7 +13,7 @@ class Home extends BaseController
         $categoryModel = new CategoryModel();
 
         return view('store/home', $this->sharedViewData([
-            'title'            => 'Pop Fashion — Streetwear & Heavyweight Archive',
+            'title'            => 'Pop Fashion - Toko Hoodie Online',
             'featuredProducts' => $productModel->getFeatured(4),
             'latestProducts'   => $productModel->getCatalog(null, null, 'newest'),
             'categories'       => $categoryModel->getWithProductCounts(),
@@ -23,7 +23,7 @@ class Home extends BaseController
     public function about(): string
     {
         return view('store/about', $this->sharedViewData([
-            'title' => 'About Us — Pop Fashion',
+            'title' => 'About Us - Pop Fashion',
         ]));
     }
 
@@ -52,7 +52,7 @@ class Home extends BaseController
         }
 
         return view('store/gallery', $this->sharedViewData([
-            'title'    => 'Lookbook Gallery — Pop Fashion',
+            'title'    => 'Lookbook Gallery - Pop Fashion',
             'lookbook' => $lookbook,
         ]));
     }

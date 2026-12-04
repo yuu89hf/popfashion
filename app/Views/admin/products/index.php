@@ -25,7 +25,7 @@
                         <tr>
                             <td class="ps-3">
                                 <div class="d-flex align-items-center gap-3">
-                                    <img src="<?= product_image_url($prod['image']) ?>" alt="<?= esc($prod['name']) ?>" class="rounded border object-fit-cover" style="width: 48px; height: 56px;">
+                                    <img src="<?= product_image_url($prod['image']) ?>" alt="<?= esc($prod['name']) ?>" class="rounded border object-fit-cover" style="width: 48px; height: 60px;">
                                     <div>
                                         <div class="fw-semibold small"><?= esc($prod['name']) ?></div>
                                         <div class="small text-muted pf-mono">

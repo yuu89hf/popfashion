@@ -28,7 +28,7 @@ class DashboardController extends BaseController
             ->findAll(6);
 
         return view('admin/dashboard', $this->sharedViewData([
-            'title'            => 'Dashboard Admin — Pop Fashion Console',
+            'title'            => 'Dashboard Admin - Pop Fashion Console',
             'activeMenu'       => 'dashboard',
             'totalProducts'    => $productModel->countAllResults(),
             'totalCategories'  => $categoryModel->countAllResults(),

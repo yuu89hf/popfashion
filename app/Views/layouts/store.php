@@ -23,7 +23,7 @@
 
             <a href="<?= site_url('/') ?>" class="brand-wordmark">
                 <span class="brand-wordmark-main">POP FASHION</span>
-                <span class="brand-wordmark-sub d-none sm:d-inline">Streetwear &amp; Heavyweight Archive</span>
+                <span class="brand-wordmark-sub d-none sm:d-inline">Toko Hoodie &amp; Pakaian Harian</span>
             </a>
 
             <div class="d-flex justify-content-end">
@@ -86,14 +86,14 @@
     <div class="drawer-header border-bottom">
         <div>
             <div class="drawer-title fw-bold" id="pfMobileNavLabel" style="letter-spacing: 4px;">POP FASHION</div>
-            <div class="small text-muted" style="font-size: 11px;">Streetwear Archive</div>
+            <div class="small text-muted" style="font-size: 11px;">Toko Hoodie Online</div>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Tutup"></button>
     </div>
     <div class="drawer-body justify-content-between">
         <div>
             <form action="<?= site_url('products') ?>" method="get" class="d-flex gap-2 mb-3">
-                <input type="search" name="q" value="<?= esc($activeSearch ?? '') ?>" class="form-control form-control-sm" placeholder="Cari hoodie, SKU...">
+                <input type="search" name="q" value="<?= esc($activeSearch ?? '') ?>" class="form-control form-control-sm" placeholder="Cari produk...">
                 <button type="submit" class="btn-dark-tpl" style="padding: 8px 14px;">Cari</button>
             </form>
 
@@ -170,7 +170,7 @@
         <div class="footer-col">
             <div style="font-size: 18px; font-weight: 700; letter-spacing: 5px; margin-bottom: 10px;">POP FASHION</div>
             <p style="font-size: 13px; color: #aaaaaa; line-height: 1.7;">
-                Platform e-commerce streetwear &amp; heavyweight hoodies dengan desain editorial minimalis, panduan ukuran presisi S–2XL, dan transaksi cepat.
+                Toko hoodie online.
             </p>
         </div>
         <div class="footer-col">
@@ -186,9 +186,9 @@
         </div>
         <div class="footer-col">
             <h4>Contacts</h4>
-            <div class="footer-contact-item">Jl. Kemang Raya No. 76, Jakarta Selatan 12730</div>
-            <div class="footer-contact-item">(021) 765-4321 / 0812-3456-7890</div>
-            <div class="footer-contact-item">hello@popfashion.id</div>
+            <div class="footer-contact-item">Jl. Anggrek. 12, Banjarbaru Selatan</div>
+            <div class="footer-contact-item">WA: 0812-3456-7890</div>
+            <div class="footer-contact-item">Email: hello@popfashion.id</div>
         </div>
         <div class="footer-col">
             <h4>Collections</h4>
@@ -201,7 +201,7 @@
         </div>
     </div>
     <div class="footer-bottom">
-        &copy; <?= date('Y') ?> Pop Fashion. All Rights Reserved. Built with CodeIgniter 4 &amp; SQLite3.
+        &copy; <?= date('Y') ?> Pop Fashion. All Rights Reserved.
     </div>
 </footer>
 

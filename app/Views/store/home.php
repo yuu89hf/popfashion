@@ -16,7 +16,7 @@
     $firstSlide = $heroSlides[0] ?? [
         'eyebrow'     => 'POP FASHION',
         'title'       => 'COLLECTION 2026',
-        'description' => 'Koleksi streetwear & heavyweight hoodies 400–440 GSM dengan potongan boxy unisex.',
+        'description' => 'Koleksi hoodie nyaman dan simpel untuk dipakai sehari-hari.',
         'price'       => 'Rp 429.000',
         'image'       => product_image_url('orbit-star-zip-hoodie-ash-grey.webp'),
         'url'         => site_url('products'),
@@ -29,12 +29,12 @@
     <section class="split-layout" id="heroSlider">
         <div class="split-left">
             <h2 class="title-bg" id="heroEyebrow"><?= esc($firstSlide['eyebrow']) ?></h2>
-            <h1 class="title-main" id="heroTitle" style="font-size: clamp(24px, 3.8vw, 48px);"><?= esc($firstSlide['title']) ?></h1>
+            <h1 class="title-main" id="heroTitle"><?= esc($firstSlide['title']) ?></h1>
             <p class="desc-text" id="heroDesc"><?= esc($firstSlide['description']) ?></p>
 
-            <div class="d-flex flex-wrap align-items-center gap-4 mb-2">
-                <span class="ticket-price pf-price mb-0" id="heroPrice" style="font-size: 20px;"><?= esc($firstSlide['price']) ?></span>
-                <a href="<?= esc($firstSlide['url']) ?>" id="heroLink" class="btn-line">View Product &nbsp; &rarr;</a>
+            <div class="d-flex flex-nowrap align-items-center gap-3 gap-sm-4 mb-2">
+                <span class="ticket-price pf-price mb-0 text-nowrap" id="heroPrice" style="font-size: 20px;"><?= esc($firstSlide['price']) ?></span>
+                <a href="<?= esc($firstSlide['url']) ?>" id="heroLink" class="btn-line text-nowrap">View Product &nbsp; &rarr;</a>
             </div>
 
             <div class="controls-row">
@@ -63,17 +63,17 @@
 
     <!-- Core Value Gray Section (matching web-template/about.html) -->
     <section class="section-gray">
-        <h2 class="title-bg" style="font-size: 30px; margin-bottom: 28px;">Nilai Inti Pop Fashion</h2>
+        <h2 class="title-bg" style="font-size: 30px; margin-bottom: 28px;">Cara Belanja di Pop Fashion</h2>
         <div class="grid-2">
             <div class="core-value-item">
                 <h2>1</h2>
-                <h4>Heavyweight 400–440 GSM</h4>
-                <p>Setiap hoodie dirancang dengan bahan cotton fleece tebal, jahitan rapi, dan hardware metal pilihan agar tahan lama dipakai harian.</p>
+                <h4>Pilih Produk &amp; Ukuran</h4>
+                <p>Semua hoodie berbahan katun tebal, nyaman dipakai harian.</p>
             </div>
             <div class="core-value-item">
                 <h2>2</h2>
-                <h4>Transaksi Cepat &amp; Terjamin</h4>
-                <p>Mendukung Transfer Bank, QRIS/E-Wallet, dan COD dengan ongkir transparan, gratis ongkir Reguler mulai Rp 500.000, serta bukti transaksi instan.</p>
+                <h4>Bayar &amp; Pantau Pesanan</h4>
+                <p>Bisa bayar lewat Transfer Bank, QRIS, atau COD. Gratis ongkir mulai Rp 500.000.</p>
             </div>
         </div>
     </section>

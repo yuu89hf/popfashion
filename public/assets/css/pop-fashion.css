@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pop Fashion — Editorial Minimalist UI/UX
+   Pop Fashion - Editorial Minimalist UI/UX
    Matched to web-template/style.css + Bootstrap 6.0.0-alpha.2
    ========================================================================== */
 
@@ -368,6 +368,8 @@ html, body {
     justify-content: center;
     text-decoration: none;
     transition: all 0.25s ease;
+    touch-action: manipulation;
+    user-select: none;
 }
 
 .btn-nav-arrow:hover {
@@ -448,7 +450,7 @@ html, body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 15%;
+    object-position: center;
     transition: transform 0.45s ease;
 }
 
@@ -495,7 +497,7 @@ html, body {
 }
 
 .gallery-item {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
     background: #f4f4f4;
 }
@@ -504,7 +506,7 @@ html, body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 15%;
+    object-position: center;
     transition: transform 0.45s ease;
 }
 
@@ -786,32 +788,49 @@ footer.site-footer {
 
 /* --- Responsive & Swiper / HTMX Polish --- */
 .hero-slide-img {
-    height: 540px;
     width: 100%;
+    aspect-ratio: 4 / 5;
+    height: auto;
     object-fit: cover;
-    object-position: center 15%;
+    object-position: center;
 }
 
-.hero-swiper,
+.hero-swiper {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
 .product-main-swiper {
     width: 100%;
     max-width: 100%;
     overflow: hidden;
 }
 
-.product-main-swiper .swiper-button-prev,
-.product-main-swiper .swiper-button-next {
-    width: 38px;
-    height: 38px;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #dddddd;
-    color: #111111;
+#heroSlider #heroEyebrow {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.product-main-swiper .swiper-button-prev::after,
-.product-main-swiper .swiper-button-next::after {
-    font-size: 14px;
-    font-weight: 700;
+#heroSlider #heroTitle {
+    font-size: clamp(20px, 3.2vw, 42px);
+    line-height: 1.15;
+    height: calc(1.15em * 3);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+#heroSlider #heroDesc {
+    line-height: 1.65;
+    height: calc(1.65em * 4);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .product-thumb-swiper .swiper-slide {
@@ -906,8 +925,8 @@ footer.site-footer {
         font-size: clamp(24px, 6.5vw, 36px);
         margin-bottom: 16px;
     }
-    .hero-slide-img {
-        height: 360px;
+    .hero-swiper {
+        max-width: 100%;
     }
     .core-value-item h2 {
         font-size: 56px;
@@ -998,9 +1017,6 @@ footer.site-footer {
         letter-spacing: 0.8px;
         min-height: 38px;
     }
-    .hero-slide-img {
-        height: 310px;
-    }
     .controls-row {
         margin-top: 18px;
     }
@@ -1013,6 +1029,14 @@ footer.site-footer {
 .dialog {
     --bs-drawer-border-radius: 0px;
     --bs-dialog-border-radius: 0px;
+}
+
+.bg-dark {
+    background-color: #222222 !important;
+}
+
+.text-white {
+    color: #ffffff !important;
 }
 } /* end @layer custom */
 

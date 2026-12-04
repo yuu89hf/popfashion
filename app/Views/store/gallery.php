@@ -12,7 +12,7 @@
         </button>
     </div>
     <p class="desc-text mb-4">
-        Seluruh 14 dokumentasi foto produk dari berbagai sudut (depan, belakang, detail balaclava, dan flatlay). Klik foto untuk pinch-to-zoom dan swipe antar foto via GLightbox.
+        Kumpulan foto produk dari berbagai sisi. Klik foto untuk memperbesar dan menggeser antar gambar.
     </p>
 
     <div class="gallery-grid" style="grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px;">
@@ -44,7 +44,7 @@
 <!-- Size Chart Dialog (Bootstrap 6) -->
 <dialog class="dialog dialog-lg" id="gallerySizeChartModal" aria-labelledby="gallerySizeChartLabel">
     <div class="dialog-header bg-dark text-white">
-        <h5 class="dialog-title text-uppercase" style="font-size: 13px; letter-spacing: 2px;" id="gallerySizeChartLabel">Pop Fashion — Size Guide (S – 2XL)</h5>
+        <h5 class="dialog-title text-uppercase" style="font-size: 13px; letter-spacing: 2px;" id="gallerySizeChartLabel">Pop Fashion - Size Guide (S – 2XL)</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="dialog" aria-label="Close"></button>
     </div>
     <div class="dialog-body text-center p-4">

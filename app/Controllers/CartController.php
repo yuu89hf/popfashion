@@ -33,6 +33,11 @@ class CartController extends BaseController
             return redirect()->back()->with('error', 'Stok produk ini sedang habis.');
         }
 
+        $allowedSizes = array_filter(array_map('trim', explode(',', strtoupper((string) ($product['sizes'] ?: 'S,M,L,XL,2XL')))));
+        if (! in_array($size, $allowedSizes, true)) {
+            return redirect()->back()->with('error', 'Ukuran yang dipilih tidak tersedia untuk produk ini.');
+        }
+
         $cartModel = new CartItemModel();
         $existing  = $cartModel->where([
             'user_id'    => $userId,
@@ -131,7 +136,7 @@ class CartController extends BaseController
         unset($item);
 
         return $this->sharedViewData([
-            'title'                 => 'Keranjang Belanja — Pop Fashion',
+            'title'                 => 'Keranjang Belanja - Pop Fashion',
             'items'                 => $items,
             'subtotal'              => $subtotal,
             'freeShippingThreshold' => CheckoutService::FREE_SHIPPING_THRESHOLD,

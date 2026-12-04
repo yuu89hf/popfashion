@@ -24,10 +24,6 @@
                         </div>
                     <?php endforeach; ?>
                 </div>
-                <?php if (count($galleryImages) > 1): ?>
-                    <div class="swiper-button-prev text-dark"></div>
-                    <div class="swiper-button-next text-dark"></div>
-                <?php endif; ?>
             </div>
 
             <!-- Swiper Thumbnails -->
@@ -35,7 +31,7 @@
                 <div class="swiper product-thumb-swiper">
                     <div class="swiper-wrapper">
                         <?php foreach ($galleryImages as $idx => $imgFile): ?>
-                            <div class="swiper-slide" style="width: 82px; height: 98px; cursor: pointer;">
+                            <div class="swiper-slide" style="width: 80px; height: 100px; cursor: pointer;">
                                 <img src="<?= product_image_url($imgFile) ?>" alt="Thumb <?= $idx + 1 ?>" class="w-100 h-100 object-fit-cover border">
                             </div>
                         <?php endforeach; ?>
@@ -57,7 +53,7 @@
 
             <div class="mb-4">
                 <?php if ((int) $product['stock'] > 0): ?>
-                    <span class="pf-badge pf-badge-success">Tersedia &mdash; <?= (int) $product['stock'] ?> pcs</span>
+                    <span class="pf-badge pf-badge-success">Tersedia - <?= (int) $product['stock'] ?> pcs</span>
                 <?php else: ?>
                     <span class="pf-badge pf-badge-danger">Stok Habis</span>
                 <?php endif; ?>
@@ -122,7 +118,7 @@
             </form>
 
             <div class="section-gray p-3 mb-0 small text-muted">
-                Gratis ongkir Reguler untuk total belanja minimal Rp 500.000. Mendukung Transfer Bank, QRIS/E-Wallet, dan COD.
+                Gratis ongkir Reguler untuk belanja minimal Rp 500.000. Bisa bayar lewat Transfer Bank, QRIS/E-Wallet, atau COD.
             </div>
         </div>
     </div>
@@ -152,12 +148,12 @@
 <!-- Size Guide Dialog (Bootstrap 6) -->
 <dialog class="dialog dialog-lg" id="sizeGuideModal" aria-labelledby="sizeGuideLabel">
     <div class="dialog-header bg-dark text-white">
-        <h5 class="dialog-title text-uppercase" style="font-size: 13px; letter-spacing: 2px;" id="sizeGuideLabel">Pop Fashion — Size Guide (S – 2XL)</h5>
+        <h5 class="dialog-title text-uppercase" style="font-size: 13px; letter-spacing: 2px;" id="sizeGuideLabel">Pop Fashion - Size Guide (S – 2XL)</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="dialog" aria-label="Close"></button>
     </div>
     <div class="dialog-body text-center p-4">
         <img src="<?= product_image_url('pop-fashion-size-chart.webp') ?>" alt="Size Chart Pop Fashion" class="img-fluid border">
-        <p class="small text-muted mt-3 mb-0">Toleransi jahitan 1–2 cm. Potongan boxy unisex — pilih ukuran normal untuk tampilan relaxed.</p>
+        <p class="small text-muted mt-3 mb-0">Toleransi ukuran 1–2 cm. Model unisex, bisa dipakai pria maupun wanita.</p>
     </div>
 </dialog>
 
@@ -181,10 +177,6 @@
         new Swiper('.product-main-swiper', {
             spaceBetween: 10,
             grabCursor: true,
-            navigation: {
-                nextEl: '.product-main-swiper .swiper-button-next',
-                prevEl: '.product-main-swiper .swiper-button-prev',
-            },
             thumbs: thumbSwiper ? { swiper: thumbSwiper } : undefined,
         });
     }

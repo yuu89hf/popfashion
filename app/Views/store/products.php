@@ -23,7 +23,7 @@
                    name="q"
                    value="<?= esc($activeSearch) ?>"
                    class="form-control"
-                   placeholder="Cari hoodie, SKU..."
+                   placeholder="Cari produk..."
                    hx-get="<?= site_url('products') ?>"
                    hx-trigger="keyup changed delay:300ms, search"
                    hx-include="closest form"
