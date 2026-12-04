@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Models\OrderItemModel;
 use App\Models\OrderModel;
 use App\Models\ProductModel;
+use App\Services\AdminLogService;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\RedirectResponse;
 use Config\Database;
@@ -129,6 +130,17 @@ class OrderController extends BaseController
         if (! $db->transStatus()) {
             return redirect()->back()->with('error', 'Gagal memperbarui status pesanan. Silakan coba lagi.');
         }
+
+        AdminLogService::record(
+            'status',
+            'order',
+            $orderCode,
+            'Ubah status ' . $orderCode . ' (' . $currentOrderStatus . ' -> ' . $newOrderStatus . ', bayar: ' . $currentPaymentStatus . ' -> ' . $newPaymentStatus . ')',
+            [
+                'sebelum' => ['pesanan' => $currentOrderStatus, 'bayar' => $currentPaymentStatus],
+                'sesudah' => ['pesanan' => $newOrderStatus, 'bayar' => $newPaymentStatus],
+            ]
+        );
 
         return redirect()->to('/admin/orders/' . $orderCode)
             ->with('success', 'Status pesanan ' . $orderCode . ' berhasil diperbarui.');

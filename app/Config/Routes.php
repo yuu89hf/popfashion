@@ -69,4 +69,7 @@ $routes->group('admin', ['filter' => 'admin'], static function (RouteCollection 
     // Sales Report
     $routes->get('reports', 'Admin\ReportController::index');
     $routes->get('reports/export', 'Admin\ReportController::exportCsv');
+
+    // Admin Activity Logs
+    $routes->get('logs', 'Admin\LogController::index');
 });

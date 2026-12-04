@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Models\CategoryModel;
 use App\Models\ProductModel;
+use App\Services\AdminLogService;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\RedirectResponse;
 
@@ -54,19 +55,31 @@ class ProductController extends BaseController
         $slug      = $this->makeUniqueSlug($name);
         $imageName = $this->handleImageUpload('image', $slug);
 
+        $sku          = strtoupper(trim((string) $this->request->getPost('sku')));
+        $price        = (int) $this->request->getPost('price');
+        $stock        = (int) $this->request->getPost('stock');
         $productModel = new ProductModel();
         $productModel->insert([
             'category_id' => (int) $this->request->getPost('category_id'),
             'name'        => $name,
             'slug'        => $slug,
-            'sku'         => strtoupper(trim((string) $this->request->getPost('sku'))),
+            'sku'         => $sku,
             'description' => trim((string) $this->request->getPost('description')),
-            'price'       => (int) $this->request->getPost('price'),
-            'stock'       => (int) $this->request->getPost('stock'),
+            'price'       => $price,
+            'stock'       => $stock,
             'image'       => $imageName ?: 'clasp-lock-heavyweight-hoodie-heather-grey.webp',
             'sizes'       => trim((string) ($this->request->getPost('sizes') ?: 'S,M,L,XL,2XL')),
             'is_featured' => $this->request->getPost('is_featured') ? 1 : 0,
         ]);
+
+        $newId = (int) $productModel->getInsertID();
+        AdminLogService::record(
+            'create',
+            'product',
+            (string) $newId,
+            'Tambah produk "' . $name . '" (' . $sku . ')',
+            ['sku' => $sku, 'price' => $price, 'stock' => $stock]
+        );
 
         return redirect()->to('/admin/products')->with('success', 'Produk "' . $name . '" berhasil ditambahkan.');
     }
@@ -111,19 +124,33 @@ class ProductController extends BaseController
         }
 
         $name      = trim((string) $this->request->getPost('name'));
+        $sku       = strtoupper(trim((string) $this->request->getPost('sku')));
+        $price     = (int) $this->request->getPost('price');
+        $stock     = (int) $this->request->getPost('stock');
         $imageName = $this->handleImageUpload('image', $product['slug']) ?: $product['image'];
 
         $productModel->update($id, [
             'category_id' => (int) $this->request->getPost('category_id'),
             'name'        => $name,
-            'sku'         => strtoupper(trim((string) $this->request->getPost('sku'))),
+            'sku'         => $sku,
             'description' => trim((string) $this->request->getPost('description')),
-            'price'       => (int) $this->request->getPost('price'),
-            'stock'       => (int) $this->request->getPost('stock'),
+            'price'       => $price,
+            'stock'       => $stock,
             'image'       => $imageName,
             'sizes'       => trim((string) ($this->request->getPost('sizes') ?: 'S,M,L,XL,2XL')),
             'is_featured' => $this->request->getPost('is_featured') ? 1 : 0,
         ]);
+
+        AdminLogService::record(
+            'update',
+            'product',
+            (string) $id,
+            'Edit produk "' . $name . '" (' . $sku . ')',
+            [
+                'sebelum' => ['nama' => $product['name'], 'harga' => (int) $product['price'], 'stok' => (int) $product['stock']],
+                'sesudah' => ['nama' => $name, 'harga' => $price, 'stok' => $stock],
+            ]
+        );
 
         return redirect()->to('/admin/products')->with('success', 'Produk "' . $name . '" berhasil diperbarui.');
     }
@@ -140,6 +167,14 @@ class ProductController extends BaseController
 
         $productModel->update($id, ['stock' => $stock]);
 
+        AdminLogService::record(
+            'stock',
+            'product',
+            (string) $id,
+            'Ubah stok "' . $product['name'] . '" (' . $product['stock'] . ' -> ' . $stock . ')',
+            ['stok_lama' => (int) $product['stock'], 'stok_baru' => $stock, 'sku' => $product['sku']]
+        );
+
         return redirect()->to('/admin/products')->with('success', 'Stok "' . $product['name'] . '" diperbarui menjadi ' . $stock . ' pcs.');
     }
 
@@ -153,6 +188,14 @@ class ProductController extends BaseController
         }
 
         $productModel->delete($id);
+
+        AdminLogService::record(
+            'delete',
+            'product',
+            (string) $id,
+            'Hapus produk "' . $product['name'] . '" (' . $product['sku'] . ')',
+            ['nama' => $product['name'], 'sku' => $product['sku'], 'harga' => (int) $product['price'], 'stok' => (int) $product['stock']]
+        );
 
         return redirect()->to('/admin/products')->with('success', 'Produk "' . $product['name'] . '" berhasil dihapus.');
     }

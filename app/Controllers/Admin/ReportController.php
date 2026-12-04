@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Models\OrderModel;
+use App\Services\AdminLogService;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class ReportController extends BaseController
@@ -109,6 +110,14 @@ class ReportController extends BaseController
         fclose($handle);
 
         $filename = 'pop-fashion-laporan-' . date('Ymd-His') . '.csv';
+
+        AdminLogService::record(
+            'export',
+            'report',
+            null,
+            'Export laporan CSV (' . count($transactions) . ' transaksi)',
+            ['start' => $startDate ?: '-', 'end' => $endDate ?: '-', 'total_baris' => count($transactions)]
+        );
 
         return $this->response
             ->setHeader('Content-Type', 'text/csv; charset=UTF-8')

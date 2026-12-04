@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use App\Models\CategoryModel;
 use App\Models\ProductModel;
+use App\Services\AdminLogService;
 use CodeIgniter\HTTP\RedirectResponse;
 
 class CategoryController extends BaseController
@@ -45,6 +46,14 @@ class CategoryController extends BaseController
             'description' => trim((string) $this->request->getPost('description')),
         ]);
 
+        AdminLogService::record(
+            'create',
+            'category',
+            (string) $categoryModel->getInsertID(),
+            'Tambah kategori "' . $name . '"',
+            ['slug' => $slug]
+        );
+
         return redirect()->to('/admin/categories')->with('success', 'Kategori "' . $name . '" ditambahkan.');
     }
 
@@ -67,6 +76,14 @@ class CategoryController extends BaseController
             'description' => trim((string) $this->request->getPost('description')),
         ]);
 
+        AdminLogService::record(
+            'update',
+            'category',
+            (string) $id,
+            'Edit kategori "' . $name . '"',
+            ['nama_lama' => $category['name'], 'nama_baru' => $name]
+        );
+
         return redirect()->to('/admin/categories')->with('success', 'Kategori diperbarui.');
     }
 
@@ -81,7 +98,21 @@ class CategoryController extends BaseController
         }
 
         $categoryModel = new CategoryModel();
+        $category      = $categoryModel->find($id);
+
+        if (! $category) {
+            return redirect()->to('/admin/categories')->with('error', 'Kategori tidak ditemukan.');
+        }
+
         $categoryModel->delete($id);
+
+        AdminLogService::record(
+            'delete',
+            'category',
+            (string) $id,
+            'Hapus kategori "' . $category['name'] . '"',
+            ['nama' => $category['name'], 'slug' => $category['slug']]
+        );
 
         return redirect()->to('/admin/categories')->with('success', 'Kategori berhasil dihapus.');
     }

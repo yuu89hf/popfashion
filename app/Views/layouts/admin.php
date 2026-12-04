@@ -133,6 +133,12 @@
                             <p>Laporan Penjualan</p>
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a href="<?= site_url('admin/logs') ?>" class="nav-link <?= ($activeMenu ?? '') === 'logs' ? 'active' : '' ?>">
+                            <i class="nav-icon bi bi-clock-history"></i>
+                            <p>Log Aktivitas</p>
+                        </a>
+                    </li>
 
                     <li class="nav-header">TOKO</li>
                     <li class="nav-item">
