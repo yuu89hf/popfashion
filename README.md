@@ -1,61 +1,52 @@
-# CodeIgniter 4 Framework
+# Pop Fashion - Toko Hoodie Online
 
-## What is CodeIgniter?
+Aplikasi e-commerce sederhana berbasis **CodeIgniter 4** dan **SQLite3**.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## Kebutuhan
+- PHP 8.2+ (ekstensi `intl`, `mbstring`, `sqlite3`)
+- Composer (opsional, vendor sudah tersedia)
 
-This repository holds the distributable version of the framework.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## Cara Menjalankan
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+1. Jalankan migrasi dan data awal (jika database belum dibuat):
+   ```powershell
+   php spark migrate
+   php spark db:seed PopFashionSeeder
+   ```
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+2. Jalankan server lokal:
+   ```powershell
+   php spark serve --port 8080
+   ```
+   Buka `http://localhost:8080`.
 
-## Important Change with index.php
+3. Akses dari HP / device lain di Wi-Fi yang sama:
+   ```powershell
+   php spark serve --host 0.0.0.0 --port 8080
+   ```
+   Lalu buka `http://<IP-Laptop>:8080` di browser HP.
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+## Akun Demo
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+| Peran | URL Login | Email | Password |
+| :--- | :--- | :--- | :--- |
+| Pembeli | `/login` | `customer@popfashion.id` | `customer123` |
+| Admin | `/admin/login` | `admin@popfashion.id` | `admin123` |
 
-**Please** read the user guide for a better explanation of how CI4 works!
+## Fitur Utama
 
-## Repository Management
+### Pembeli
+- **Katalog & Galeri:** Cari produk, filter kategori, urutkan harga, dan lihat foto detail.
+- **Keranjang & Checkout:** Pilih ukuran (`S`–`2XL`), atur jumlah, pilih kurir & metode bayar (Transfer Bank, QRIS/E-Wallet, COD).
+- **Pesanan & Invoice:** Konfirmasi pembayaran, pantau progres pesanan, dan cetak bukti transaksi.
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+### Admin (`/admin`)
+- **Produk & Kategori:** Tambah, edit, hapus, dan atur stok produk.
+- **Pesanan:** Perbarui status pembayaran dan pengiriman dengan validasi alur (tidak bisa mundur atau diubah setelah selesai/batal; batal otomatis mengembalikan stok).
+- **Laporan:** Rekap transaksi dan export CSV.
+- **Log Aktivitas (`/admin/logs`):** Mencatat seluruh aksi admin secara permanen (tidak bisa diubah atau dihapus).
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
-
-## Contributing
-
-We welcome contributions from the community.
-
-Please read the [*Contributing to CodeIgniter*](https://github.com/codeigniter4/CodeIgniter4/blob/develop/CONTRIBUTING.md) section in the development repository.
-
-## Server Requirements
-
-PHP version 8.2 or higher is required, with the following extensions installed:
-
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
-
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
-
-Additionally, make sure that the following extensions are enabled in your PHP:
-
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+## Pengujian
+```powershell
+php tests/e2e_feature_test.php
+```
