@@ -148,11 +148,11 @@
 <!-- Size Guide Dialog (Bootstrap 6) -->
 <dialog class="dialog dialog-lg" id="sizeGuideModal" aria-labelledby="sizeGuideLabel">
     <div class="dialog-header bg-dark text-white">
-        <h5 class="dialog-title text-uppercase" style="font-size: 13px; letter-spacing: 2px;" id="sizeGuideLabel">Pop Fashion - Size Guide (S – 2XL)</h5>
+        <h5 class="dialog-title text-uppercase" style="font-size: 13px; letter-spacing: 2px;" id="sizeGuideLabel">Hood Daily - Size Guide (S – 2XL)</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="dialog" aria-label="Close"></button>
     </div>
     <div class="dialog-body text-center p-4">
-        <img src="<?= product_image_url('pop-fashion-size-chart.webp') ?>" alt="Size Chart Pop Fashion" class="img-fluid border">
+        <img src="<?= product_image_url('pop-fashion-size-chart.webp') ?>" alt="Size Chart Hood Daily" class="img-fluid border">
         <p class="small text-muted mt-3 mb-0">Toleransi ukuran 1–2 cm. Model unisex, bisa dipakai pria maupun wanita.</p>
     </div>
 </dialog>

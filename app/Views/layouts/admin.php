@@ -3,7 +3,7 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><?= esc($title ?? 'Admin Console - Pop Fashion') ?></title>
+    <title><?= esc($title ?? 'Admin Console - Hood Daily') ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" crossorigin="anonymous" />
     <link rel="stylesheet" href="<?= base_url('assets/adminlte/css/adminlte.min.css') ?>" />
     <link rel="stylesheet" href="<?= base_url('assets/datatables/dataTables.bootstrap5.min.css') ?>" />
@@ -42,7 +42,7 @@
                     </a>
                 </li>
                 <li class="nav-item d-md-none">
-                    <a href="<?= site_url('admin/dashboard') ?>" class="nav-link fw-semibold">Pop Fashion Admin</a>
+                    <a href="<?= site_url('admin/dashboard') ?>" class="nav-link fw-semibold">Hood Daily Admin</a>
                 </li>
                 <li class="nav-item d-none d-md-block">
                     <a href="<?= site_url('admin/dashboard') ?>" class="nav-link">Dashboard</a>
@@ -84,8 +84,8 @@
     <aside class="app-sidebar bg-body-secondary shadow no-print" data-bs-theme="dark">
         <div class="sidebar-brand">
             <a href="<?= site_url('admin/dashboard') ?>" class="brand-link">
-                <img src="<?= base_url('assets/adminlte/img/AdminLTELogo.png') ?>" alt="Pop Fashion Logo" class="brand-image opacity-75 shadow" />
-                <span class="brand-text fw-semibold">Pop Fashion</span>
+                <img src="<?= base_url('assets/adminlte/img/AdminLTELogo.png') ?>" alt="Hood Daily Logo" class="brand-image opacity-75 shadow" />
+                <span class="brand-text fw-semibold">Hood Daily</span>
             </a>
         </div>
 
@@ -203,7 +203,7 @@
     <!-- AdminLTE Footer -->
     <footer class="app-footer no-print">
         <div class="float-end d-none d-sm-inline">AdminLTE v4.10.4</div>
-        <strong>Copyright &copy; <?= date('Y') ?> <a href="<?= site_url('/') ?>" class="text-decoration-none">Pop Fashion</a>.</strong>
+        <strong>Copyright &copy; <?= date('Y') ?> <a href="<?= site_url('/') ?>" class="text-decoration-none">Hood Daily</a>.</strong>
     </footer>
 </div>
 

@@ -33,7 +33,7 @@ class CheckoutController extends BaseController
         $user      = $userModel->find($userId);
 
         return view('store/checkout', $this->sharedViewData([
-            'title'                 => 'Checkout - Pop Fashion',
+            'title'                 => 'Checkout - Hood Daily',
             'items'                 => $items,
             'subtotal'              => $subtotal,
             'user'                  => $user,

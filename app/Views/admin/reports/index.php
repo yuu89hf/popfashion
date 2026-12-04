@@ -136,7 +136,7 @@
 <div class="card card-outline card-dark">
     <div class="card-header d-flex justify-content-between align-items-center">
         <div>
-            <h3 class="card-title mb-0">Pop Fashion - Rekap Transaksi Penjualan</h3>
+            <h3 class="card-title mb-0">Hood Daily - Rekap Transaksi Penjualan</h3>
             <div class="small text-muted">
                 Periode: <?= $startDate ?: 'Awal' ?> s/d <?= $endDate ?: 'Sekarang' ?>
             </div>

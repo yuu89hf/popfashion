@@ -14,7 +14,7 @@ class PopFashionSeeder extends Seeder
         if ($this->db->table('users')->countAllResults() === 0) {
             $this->db->table('users')->insertBatch([
                 [
-                    'name'          => 'Admin Pop Fashion',
+                    'name'          => 'Admin Hood Daily',
                     'email'         => 'admin@popfashion.id',
                     'password_hash' => password_hash('admin123', PASSWORD_DEFAULT),
                     'phone'         => '0812-3456-7890',

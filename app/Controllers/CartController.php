@@ -136,7 +136,7 @@ class CartController extends BaseController
         unset($item);
 
         return $this->sharedViewData([
-            'title'                 => 'Keranjang Belanja - Pop Fashion',
+            'title'                 => 'Keranjang Belanja - Hood Daily',
             'items'                 => $items,
             'subtotal'              => $subtotal,
             'freeShippingThreshold' => CheckoutService::FREE_SHIPPING_THRESHOLD,

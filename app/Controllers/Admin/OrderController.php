@@ -19,7 +19,7 @@ class OrderController extends BaseController
         $status     = $this->request->getGet('status');
 
         return view('admin/orders/index', $this->sharedViewData([
-            'title'        => 'Kelola Pesanan - Pop Fashion Console',
+            'title'        => 'Kelola Pesanan - Hood Daily Console',
             'activeMenu'   => 'orders',
             'orders'       => $orderModel->getAllWithCustomer($status ?: null),
             'activeStatus' => (string) ($status ?? ''),
@@ -39,7 +39,7 @@ class OrderController extends BaseController
         $orderItemModel = new OrderItemModel();
 
         return view('admin/orders/detail', $this->sharedViewData([
-            'title'           => 'Pesanan ' . $order['order_code'] . ' - Pop Fashion Console',
+            'title'           => 'Pesanan ' . $order['order_code'] . ' - Hood Daily Console',
             'activeMenu'      => 'orders',
             'order'           => $order,
             'items'           => $orderItemModel->getByOrderId((int) $order['id']),

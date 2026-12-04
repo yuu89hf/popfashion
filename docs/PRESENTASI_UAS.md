@@ -1,4 +1,4 @@
-# Dokumentasi & Bahan Presentasi UAS E-Commerce — Pop Fashion
+# Dokumentasi & Bahan Presentasi UAS E-Commerce — Hood Daily
 
 Dokumen ini disusun sesuai ketentuan **Bagian D (Tahapan Pengerjaan)** dan **Bagian E (Ketentuan Presentasi)** pada [UAS E-Commerce.pdf](../../UAS%20E-Commerce.pdf).
 
@@ -6,7 +6,7 @@ Dokumen ini disusun sesuai ketentuan **Bagian D (Tahapan Pengerjaan)** dan **Bag
 
 ## 1. Latar Belakang & Tujuan
 
-* **Nama Aplikasi:** Pop Fashion
+* **Nama Aplikasi:** Hood Daily
 * **Jenis Produk:** Streetwear & Heavyweight Hoodies (unisex boxy fit, ukuran `S`–`2XL`)
 * **Latar Belakang:** Penjualan produk fashion streetwear skala UMKM sering masih bergantung pada pemesanan manual lewat chat sehingga stok tidak sinkron, variasi harga ukuran sulit dilacak, dan pencatatan transaksi tidak terstruktur.
 * **Tujuan:** Membangun aplikasi web e-commerce penuh berbasis **CodeIgniter 4** dan **SQLite3** yang mengelola katalog multi-sudut, penyesuaian harga per ukuran (`S`–`2XL`), keranjang belanja, checkout dengan perhitungan ongkir otomatis, bukti transaksi (invoice), serta panel admin lengkap dengan laporan penjualan & export CSV.

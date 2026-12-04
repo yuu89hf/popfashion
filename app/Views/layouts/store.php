@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= esc($title ?? 'Pop Fashion') ?></title>
+    <title><?= esc($title ?? 'Hood Daily') ?></title>
     <link rel="stylesheet" href="<?= base_url('assets/bootstrap/css/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/swiper/swiper-bundle.min.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/glightbox/glightbox.min.css') ?>">
@@ -22,7 +22,7 @@
             </div>
 
             <a href="<?= site_url('/') ?>" class="brand-wordmark">
-                <span class="brand-wordmark-main">POP FASHION</span>
+                <span class="brand-wordmark-main">HOOD DAILY</span>
                 <span class="brand-wordmark-sub d-none sm:d-inline">Toko Hoodie &amp; Pakaian Harian</span>
             </a>
 
@@ -85,7 +85,7 @@
 <dialog class="drawer drawer-start no-print" id="pfMobileNav" aria-labelledby="pfMobileNavLabel">
     <div class="drawer-header border-bottom">
         <div>
-            <div class="drawer-title fw-bold" id="pfMobileNavLabel" style="letter-spacing: 4px;">POP FASHION</div>
+            <div class="drawer-title fw-bold" id="pfMobileNavLabel" style="letter-spacing: 4px;">HOOD DAILY</div>
             <div class="small text-muted" style="font-size: 11px;">Toko Hoodie Online</div>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Tutup"></button>
@@ -168,7 +168,7 @@
 <footer class="site-footer no-print">
     <div class="footer-grid">
         <div class="footer-col">
-            <div style="font-size: 18px; font-weight: 700; letter-spacing: 5px; margin-bottom: 10px;">POP FASHION</div>
+            <div style="font-size: 18px; font-weight: 700; letter-spacing: 5px; margin-bottom: 10px;">HOOD DAILY</div>
             <p style="font-size: 13px; color: #aaaaaa; line-height: 1.7;">
                 Toko hoodie online.
             </p>
@@ -188,7 +188,7 @@
             <h4>Contacts</h4>
             <div class="footer-contact-item">Jl. Anggrek. 12, Banjarbaru Selatan</div>
             <div class="footer-contact-item">WA: 0812-3456-7890</div>
-            <div class="footer-contact-item">Email: hello@popfashion.id</div>
+            <div class="footer-contact-item">Email: hello@hooddaily.id</div>
         </div>
         <div class="footer-col">
             <h4>Collections</h4>
@@ -201,7 +201,7 @@
         </div>
     </div>
     <div class="footer-bottom">
-        &copy; <?= date('Y') ?> Pop Fashion. All Rights Reserved.
+        &copy; <?= date('Y') ?> Hood Daily. All Rights Reserved.
     </div>
 </footer>
 

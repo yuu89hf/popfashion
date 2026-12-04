@@ -53,7 +53,7 @@ class ReportController extends BaseController
         }
 
         return view('admin/reports/index', $this->sharedViewData([
-            'title'            => 'Laporan Penjualan - Pop Fashion Console',
+            'title'            => 'Laporan Penjualan - Hood Daily Console',
             'activeMenu'       => 'reports',
             'transactions'     => $transactions,
             'startDate'        => $startDate,

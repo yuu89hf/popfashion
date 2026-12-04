@@ -27,7 +27,7 @@
         <!-- Header Invoice -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 pb-4 border-bottom">
             <div>
-                <div class="fw-bold" style="font-size: 16px; letter-spacing: 5px; text-transform: uppercase;">POP FASHION</div>
+                <div class="fw-bold" style="font-size: 16px; letter-spacing: 5px; text-transform: uppercase;">HOOD DAILY</div>
                 <div class="small text-muted">Bukti Transaksi &amp; Detail Pesanan Resmi</div>
                 <div class="fw-bold fs-4 pf-mono mt-1"><?= esc($order['order_code']) ?></div>
             </div>

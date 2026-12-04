@@ -3,19 +3,19 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><?= esc($title ?? 'Admin Login - Pop Fashion Console') ?></title>
+    <title><?= esc($title ?? 'Admin Login - Hood Daily Console') ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" crossorigin="anonymous" />
     <link rel="stylesheet" href="<?= base_url('assets/adminlte/css/adminlte.min.css') ?>" />
 </head>
 <body class="login-page bg-body-secondary">
 <main class="login-box">
     <div class="login-logo">
-        <a href="<?= site_url('/') ?>"><b>Pop Fashion</b> Admin</a>
+        <a href="<?= site_url('/') ?>"><b>Hood Daily</b> Admin</a>
     </div>
 
     <div class="card shadow-sm">
         <div class="card-body login-card-body">
-            <p class="login-box-msg">Masuk untuk mengakses Pop Fashion Console</p>
+            <p class="login-box-msg">Masuk untuk mengakses Hood Daily Console</p>
 
             <?php if ($err = session()->getFlashdata('error')): ?>
                 <div class="alert alert-danger py-2 small"><?= esc($err) ?></div>
@@ -52,7 +52,7 @@
             </div>
 
             <p class="mb-0 text-center small">
-                <a href="<?= site_url('/') ?>" class="text-decoration-none">&larr; Kembali ke Toko Pop Fashion</a>
+                <a href="<?= site_url('/') ?>" class="text-decoration-none">&larr; Kembali ke Toko Hood Daily</a>
             </p>
         </div>
     </div>

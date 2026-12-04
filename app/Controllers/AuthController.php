@@ -14,7 +14,7 @@ class AuthController extends BaseController
         }
 
         return view('auth/login', $this->sharedViewData([
-            'title' => 'Masuk Akun - Pop Fashion',
+            'title' => 'Masuk Akun - Hood Daily',
         ]));
     }
 
@@ -45,7 +45,7 @@ class AuthController extends BaseController
         $redirectUrl = session()->get('redirect_url');
         session()->remove('redirect_url');
 
-        return redirect()->to($redirectUrl ?: '/')->with('success', 'Login berhasil. Selamat berbelanja di Pop Fashion!');
+        return redirect()->to($redirectUrl ?: '/')->with('success', 'Login berhasil. Selamat berbelanja di Hood Daily!');
     }
 
     public function registerForm(): string|RedirectResponse
@@ -55,7 +55,7 @@ class AuthController extends BaseController
         }
 
         return view('auth/register', $this->sharedViewData([
-            'title' => 'Daftar Akun - Pop Fashion',
+            'title' => 'Daftar Akun - Hood Daily',
         ]));
     }
 
@@ -89,7 +89,7 @@ class AuthController extends BaseController
         $user = $userModel->find($userId);
         $this->setUserSession($user);
 
-        return redirect()->to('/')->with('success', 'Akun berhasil dibuat! Selamat datang di Pop Fashion.');
+        return redirect()->to('/')->with('success', 'Akun berhasil dibuat! Selamat datang di Hood Daily.');
     }
 
     public function adminLoginForm(): string|RedirectResponse
@@ -99,7 +99,7 @@ class AuthController extends BaseController
         }
 
         return view('auth/admin_login', $this->sharedViewData([
-            'title' => 'Admin Login - Pop Fashion Console',
+            'title' => 'Admin Login - Hood Daily Console',
         ]));
     }
 

@@ -44,11 +44,11 @@
 <!-- Size Chart Dialog (Bootstrap 6) -->
 <dialog class="dialog dialog-lg" id="gallerySizeChartModal" aria-labelledby="gallerySizeChartLabel">
     <div class="dialog-header bg-dark text-white">
-        <h5 class="dialog-title text-uppercase" style="font-size: 13px; letter-spacing: 2px;" id="gallerySizeChartLabel">Pop Fashion - Size Guide (S – 2XL)</h5>
+        <h5 class="dialog-title text-uppercase" style="font-size: 13px; letter-spacing: 2px;" id="gallerySizeChartLabel">Hood Daily - Size Guide (S – 2XL)</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="dialog" aria-label="Close"></button>
     </div>
     <div class="dialog-body text-center p-4">
-        <img src="<?= product_image_url('pop-fashion-size-chart.webp') ?>" alt="Size Chart Pop Fashion" class="img-fluid border">
+        <img src="<?= product_image_url('pop-fashion-size-chart.webp') ?>" alt="Size Chart Hood Daily" class="img-fluid border">
     </div>
 </dialog>
 

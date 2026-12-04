@@ -23,7 +23,7 @@
 <?php if (empty($items)): ?>
     <div class="pf-card p-5 text-center">
         <h4 class="fw-bold mb-2">Keranjangmu masih kosong</h4>
-        <p class="text-muted mb-4">Yuk pilih hoodie dan streetwear favoritmu dari katalog Pop Fashion.</p>
+        <p class="text-muted mb-4">Yuk pilih hoodie dan streetwear favoritmu dari katalog Hood Daily.</p>
         <a href="<?= site_url('products') ?>" class="btn btn-pf-teal px-4">Mulai Belanja</a>
     </div>
 <?php else: ?>

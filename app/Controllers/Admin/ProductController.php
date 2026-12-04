@@ -17,7 +17,7 @@ class ProductController extends BaseController
         $search       = $this->request->getGet('q');
 
         return view('admin/products/index', $this->sharedViewData([
-            'title'        => 'Kelola Produk & Stok - Pop Fashion Console',
+            'title'        => 'Kelola Produk & Stok - Hood Daily Console',
             'activeMenu'   => 'products',
             'products'     => $productModel->getCatalog($search),
             'activeSearch' => (string) ($search ?? ''),
@@ -29,7 +29,7 @@ class ProductController extends BaseController
         $categoryModel = new CategoryModel();
 
         return view('admin/products/form', $this->sharedViewData([
-            'title'      => 'Tambah Produk - Pop Fashion Console',
+            'title'      => 'Tambah Produk - Hood Daily Console',
             'activeMenu' => 'products',
             'product'    => null,
             'categories' => $categoryModel->orderBy('name', 'ASC')->findAll(),
@@ -95,7 +95,7 @@ class ProductController extends BaseController
         }
 
         return view('admin/products/form', $this->sharedViewData([
-            'title'      => 'Edit Produk - Pop Fashion Console',
+            'title'      => 'Edit Produk - Hood Daily Console',
             'activeMenu' => 'products',
             'product'    => $product,
             'categories' => $categoryModel->orderBy('name', 'ASC')->findAll(),

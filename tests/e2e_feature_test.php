@@ -1,7 +1,7 @@
 <?php
 
 /**
- * End-to-End & Unit Verification Suite for Pop Fashion (CodeIgniter 4 + SQLite3).
+ * End-to-End & Unit Verification Suite for Hood Daily (CodeIgniter 4 + SQLite3).
  * Run: php tests/e2e_feature_test.php
  */
 
@@ -138,7 +138,7 @@ try {
     echo "\n=== 2. Public Storefront & Assets ===\n";
     $r = httpRequest($baseUrl . '/', 'GET', [], $cookieJar);
     assertEquals(200, $r['status'], 'GET / returns 200');
-    assertTrue(str_contains($r['body'], 'POP FASHION'), 'GET / renders Pop Fashion branding');
+    assertTrue(str_contains($r['body'], 'HOOD DAILY'), 'GET / renders Hood Daily branding');
     assertTrue(str_contains($r['body'], 'heroNext'), 'GET / includes Hero Slider controls');
 
     $r = httpRequest($baseUrl . '/about', 'GET', [], $cookieJar);

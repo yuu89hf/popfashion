@@ -18,7 +18,7 @@ class OrderController extends BaseController
             ->findAll();
 
         return view('store/orders', $this->sharedViewData([
-            'title'  => 'Riwayat Transaksi & Pesanan - Pop Fashion',
+            'title'  => 'Riwayat Transaksi & Pesanan - Hood Daily',
             'orders' => $orders,
         ]));
     }
@@ -37,7 +37,7 @@ class OrderController extends BaseController
         $items          = $orderItemModel->getByOrderId((int) $order['id']);
 
         return view('store/order_detail', $this->sharedViewData([
-            'title' => 'Invoice ' . $order['order_code'] . ' - Pop Fashion',
+            'title' => 'Invoice ' . $order['order_code'] . ' - Hood Daily',
             'order' => $order,
             'items' => $items,
         ]));

@@ -4,7 +4,7 @@
 <div class="login-shell">
     <div class="login-card" style="max-width: 560px;">
         <div class="login-header">
-            <div style="font-size: 20px; font-weight: 700; letter-spacing: 6px; margin-bottom: 10px;">POP FASHION</div>
+            <div style="font-size: 20px; font-weight: 700; letter-spacing: 6px; margin-bottom: 10px;">HOOD DAILY</div>
             <h2>Registrasi Pelanggan</h2>
             <p>Buat akun baru untuk checkout cepat dan riwayat transaksi</p>
         </div>

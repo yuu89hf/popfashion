@@ -23,7 +23,7 @@ class LogController extends BaseController
         $logModel = new AdminLogModel();
 
         return view('admin/logs/index', $this->sharedViewData([
-            'title'        => 'Log Aktivitas Admin - Pop Fashion Console',
+            'title'        => 'Log Aktivitas Admin - Hood Daily Console',
             'activeMenu'   => 'logs',
             'logs'         => $logModel->getFiltered($action ?: null, $entityType ?: null),
             'activeAction' => $action,

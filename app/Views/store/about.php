@@ -5,14 +5,14 @@
     <!-- About Split Layout (matching web-template/about.html) -->
     <div class="split-layout">
         <div class="split-left" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-            <img src="<?= product_image_url('orbit-star-zip-hoodie-ash-grey-back.webp') ?>" alt="Pop Fashion Craftsmanship 1" style="aspect-ratio: 4 / 5; width: 100%; object-fit: cover;">
-            <img src="<?= product_image_url('orbit-star-balaclava-hoodie-dusty-rose-back.webp') ?>" alt="Pop Fashion Craftsmanship 2" style="aspect-ratio: 4 / 5; width: 100%; object-fit: cover;">
+            <img src="<?= product_image_url('orbit-star-zip-hoodie-ash-grey-back.webp') ?>" alt="Hood Daily Craftsmanship 1" style="aspect-ratio: 4 / 5; width: 100%; object-fit: cover;">
+            <img src="<?= product_image_url('orbit-star-balaclava-hoodie-dusty-rose-back.webp') ?>" alt="Hood Daily Craftsmanship 2" style="aspect-ratio: 4 / 5; width: 100%; object-fit: cover;">
         </div>
         <div class="split-right">
             <h2 class="title-bg">ABOUT</h2>
-            <h1 class="title-main">POP FASHION</h1>
+            <h1 class="title-main">HOOD DAILY</h1>
             <p class="desc-text">
-                Pop Fashion adalah toko hoodie online yang mengutamakan kenyamanan dan model simpel untuk dipakai sehari-hari. Mulai dari hoodie resleting sampai model polos.
+                Hood Daily adalah toko hoodie online yang mengutamakan kenyamanan dan model simpel untuk dipakai sehari-hari. Mulai dari hoodie resleting sampai model polos.
             </p>
             <a href="<?= site_url('products') ?>" class="btn-line">Explore Catalog &nbsp; &rarr;</a>
         </div>

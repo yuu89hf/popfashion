@@ -1,4 +1,4 @@
-# Pop Fashion - Toko Hoodie Online
+# Hood Daily - Toko Hoodie Online
 
 Aplikasi e-commerce sederhana berbasis **CodeIgniter 4** dan **SQLite3**.
 

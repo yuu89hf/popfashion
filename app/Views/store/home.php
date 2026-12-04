@@ -5,7 +5,7 @@
     $heroSlides = [];
     foreach ($featuredProducts as $prod) {
         $heroSlides[] = [
-            'eyebrow'     => strtoupper($prod['category_name'] ?? 'POP FASHION'),
+            'eyebrow'     => strtoupper($prod['category_name'] ?? 'HOOD DAILY'),
             'title'       => strtoupper($prod['name']),
             'description' => $prod['description'],
             'price'       => format_rupiah($prod['price']),
@@ -14,7 +14,7 @@
         ];
     }
     $firstSlide = $heroSlides[0] ?? [
-        'eyebrow'     => 'POP FASHION',
+        'eyebrow'     => 'HOOD DAILY',
         'title'       => 'COLLECTION 2026',
         'description' => 'Koleksi hoodie nyaman dan simpel untuk dipakai sehari-hari.',
         'price'       => 'Rp 429.000',
@@ -63,7 +63,7 @@
 
     <!-- Core Value Gray Section (matching web-template/about.html) -->
     <section class="section-gray">
-        <h2 class="title-bg" style="font-size: 30px; margin-bottom: 28px;">Cara Belanja di Pop Fashion</h2>
+        <h2 class="title-bg" style="font-size: 30px; margin-bottom: 28px;">Cara Belanja di Hood Daily</h2>
         <div class="grid-2">
             <div class="core-value-item">
                 <h2>1</h2>
